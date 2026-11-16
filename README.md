@@ -39,9 +39,11 @@ Zeitbudget: 4–6 Stunden pro Woche, in der letzten Woche mehr.
 |---|---|---|
 | `00_LN1_Transfer/` | `00_LN1_Transfer_Uebungen.ipynb` und `00_LN1_Transfer_Loesungen.ipynb`: 48 Aufgaben in 8 Stufen (Python-Bausteine, pandas, JSON, Regex, Rechnen, Güte, Fehlerjagd, Konzeptfragen) mit HR-Daten der fiktiven AlpenTech AG | fertig |
 | `Probepruefungen/AP1_Large_Language_Models/` | offizielle Übungsprüfung AP1 («WohnWerk») mit Musterlösung, Daten und ergänzender Lernkontrolle | fertig |
-| `01_Python_fuer_LN2/` | Block 0 | folgt |
+| `01_Python_fuer_LN2/` | Block 0: `01_Python_fuer_LN2_Uebungen.ipynb` und `…_Loesungen.ipynb`, 24 Zusatzaufgaben (Python ohne pandas, pandas, Mini-Fehlerjagd) in zwei Niveaus | fertig |
 | `02_W10_LLM_Prompting/AP1_Rezepte.ipynb` | Block 1: 28 Code-Rezepte zu AP1 mit Stichwörtern für Ctrl+F (Tokens, Kosten, Accuracy, Konsistenz, Zitate, JSON Schema, Prompt, Injection) | fertig |
-| `02_W10_LLM_Prompting/` | Block 1: Übungen und Fehlerkatalog | folgt |
+| `02_W10_LLM_Prompting/Uebungspruefung_HR/` | Block 1: zusätzliche Übungsprüfung AP1 mit HR-Daten (40 Punkte, Aufgaben und Musterlösung, eigener Datensatz) | fertig |
+| `02_W10_LLM_Prompting/` | Block 1: Fehlerkatalog AP1 | folgt |
+| `CHAT_PROMPTS.md` | Start-Prompts für die Chats der einzelnen Blöcke | fertig |
 | `tools/` | Skripte, die Daten und Notebooks erzeugen | |
 
 ### Wichtig zur AP1-Probeprüfung
@@ -79,6 +81,8 @@ angeglichen.
 python tools/generate_ln1_transfer_data.py   # Daten für 00_LN1_Transfer
 python tools/build_ln1_transfer.py           # Übungen und Lösungen bauen und ausführen
 python tools/build_ap1_rezepte.py            # Rezept-Notebook AP1 bauen und ausführen
+python tools/build_block0.py                 # Block 0: Übungen und Lösungen
+python tools/build_ap1_uebungspruefung_hr.py # Übungsprüfung AP1 (HR); Daten: siehe Kopf des Skripts
 ```
 
 Bei jedem Push führt GitHub Actions alle Lösungs-Notebooks aus (`.github/workflows/loesungen.yml`).

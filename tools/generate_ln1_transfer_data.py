@@ -9,14 +9,18 @@ Aufruf (aus dem Repository-Stamm):
 """
 
 import json
+import os
 import random
 from pathlib import Path
 
 import numpy as np
 import pandas as pd
 
-SEED = 2026
-OUT = Path(__file__).resolve().parents[1] / "00_LN1_Transfer" / "data"
+# Mit LN2_SEED und LN2_OUT lässt sich ein zweiter, unabhängiger Datensatz erzeugen.
+SEED = int(os.environ.get("LN2_SEED", 2026))
+OUT = Path(
+    os.environ.get("LN2_OUT", Path(__file__).resolve().parents[1] / "00_LN1_Transfer" / "data")
+).resolve()
 OUT.mkdir(parents=True, exist_ok=True)
 rng = random.Random(SEED)
 nrng = np.random.default_rng(SEED)
