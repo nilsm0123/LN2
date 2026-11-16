@@ -27,9 +27,8 @@ Zeitbudget: 4–6 Stunden pro Woche, in der letzten Woche mehr.
 
 | Block | Zeitraum | Inhalt | Meilenstein |
 |---|---|---|---|
-| **LN1-Transfer** | ab 16.11. | Was aus dem LN1 wieder gebraucht wird | Kernaufgaben (★) in `00_LN1_Transfer` ohne Hilfe gelöst |
-| **0 Python für LN2** | 16.–29.11. (parallel zu Block 1) | Code-Muster der Prüfung, viele kurze Übungen | 15 von 20 Übungen ohne Hilfe |
-| **1 LLMs & Prompting (W10)** | 16.–29.11. (parallel zu Block 0) | Theorie, AP1-Probeprüfung zuerst selbst lösen, dann besprechen | AP1 selbst gelöst mit mindestens 24/40 |
+| **0 Python für LN2** | 16.–29.11. (parallel zu Block 1) | **Einstieg: `00_LN1_Transfer` Stufen 1–5** (Python-Bausteine, pandas, JSON, Regex, Rechnen), danach weitere kurze Übungen zu den Code-Mustern der Prüfung | Kernaufgaben (★) der Stufen 1–5 ohne Hilfe; 15 von 20 Zusatzübungen ohne Hilfe |
+| **1 LLMs & Prompting (W10)** | 16.–29.11. (parallel zu Block 0) | **Einstieg: `00_LN1_Transfer` Stufen 6–8** (Güte, Fehlerjagd, Konzeptfragen), dann Theorie W10 und `AP1_Rezepte.ipynb`; AP1-Probeprüfung in 2–3 Wochen | Kernaufgaben (★) der Stufen 6–8 ohne Hilfe; AP1-Probeprüfung mit mindestens 24/40 |
 | **2 Agents (W11)** | 30.11.–06.12. | sobald Slides vorliegen | Übungsaufgaben im Prüfungsformat gelöst |
 | **3 RAG (W12)** | 30.11.–06.12. | sobald Slides vorliegen | Übungsaufgaben im Prüfungsformat gelöst |
 | **4 Multimodal (W13) + Abschluss** | 07.–13.12. | W13 nacharbeiten, Generalprobe über alle AP | Probeprüfung unter Prüfungsbedingungen |
@@ -41,14 +40,15 @@ Zeitbudget: 4–6 Stunden pro Woche, in der letzten Woche mehr.
 | `00_LN1_Transfer/` | `00_LN1_Transfer_Uebungen.ipynb` und `00_LN1_Transfer_Loesungen.ipynb`: 48 Aufgaben in 8 Stufen (Python-Bausteine, pandas, JSON, Regex, Rechnen, Güte, Fehlerjagd, Konzeptfragen) mit HR-Daten der fiktiven AlpenTech AG | fertig |
 | `Probepruefungen/AP1_Large_Language_Models/` | offizielle Übungsprüfung AP1 («WohnWerk») mit Musterlösung, Daten und ergänzender Lernkontrolle | fertig |
 | `01_Python_fuer_LN2/` | Block 0 | folgt |
-| `02_W10_LLM_Prompting/` | Block 1: Übungen, Code-Rezepte, Fehlerkatalog | folgt |
+| `02_W10_LLM_Prompting/AP1_Rezepte.ipynb` | Block 1: 28 Code-Rezepte zu AP1 mit Stichwörtern für Ctrl+F (Tokens, Kosten, Accuracy, Konsistenz, Zitate, JSON Schema, Prompt, Injection) | fertig |
+| `02_W10_LLM_Prompting/` | Block 1: Übungen und Fehlerkatalog | folgt |
 | `tools/` | Skripte, die Daten und Notebooks erzeugen | |
 
 ### Wichtig zur AP1-Probeprüfung
 
 Öffne `AP01_Large_Language_Models_Musterloesung.ipynb` und `Lecture_Concept_Fragen_und_Antworten.ipynb` **erst**,
-nachdem du `AP01_Large_Language_Models_Aufgaben.ipynb` selbst gelöst hast (Block 1, 60 Minuten, ohne Hilfe). Das
-ist die Standortbestimmung.
+nachdem du `AP01_Large_Language_Models_Aufgaben.ipynb` selbst gelöst hast (60 Minuten, mit `AP1_Rezepte.ipynb`
+als erlaubtem Hilfsmittel, wie an der Prüfung).
 
 ## So arbeitest du mit den Übungen
 
@@ -78,6 +78,7 @@ angeglichen.
 ```bash
 python tools/generate_ln1_transfer_data.py   # Daten für 00_LN1_Transfer
 python tools/build_ln1_transfer.py           # Übungen und Lösungen bauen und ausführen
+python tools/build_ap1_rezepte.py            # Rezept-Notebook AP1 bauen und ausführen
 ```
 
 Bei jedem Push führt GitHub Actions alle Lösungs-Notebooks aus (`.github/workflows/loesungen.yml`).
