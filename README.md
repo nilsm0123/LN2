@@ -1,0 +1,83 @@
+# LN2 Data Science – Vorbereitung (Block III: Foundation Models)
+
+Übungen, Probeprüfungen und Code-Rezepte für den **Leistungsnachweis 2** im Modul Data Science (MSc
+Wirtschaftsinformatik, ZHAW, HS2026). Prüfung: **Montag, 14.12.2026, 08:00–11:45**, Live-Programmierprüfung,
+180 Minuten, 50 % der Modulnote.
+
+Die Theorie zu jedem Block liegt als Dokument im Claude-Projekt «Data Sience». Alle Übungsdaten sind frei
+erfunden.
+
+## Was im LN2 geprüft wird
+
+Drei Arbeitspakete (AP) im gleichen Format wie im LN1: Teil A Konzeptfragen (12 P.), Teil B Fehleranalyse (16 P.),
+Teil C Python-Code ergänzen (12 P.). **Im Notebook wird kein Modell und keine API aufgerufen**: Die Antworten der
+Language Models liegen als Dateien vor und werden mit Python und pandas ausgewertet. Generative KI ist an der
+Prüfung verboten.
+
+| Woche | Thema | Unterlagen |
+|---|---|---|
+| W10 | Arbeiten mit LLMs, Prompting (AP1) | Slides und Probeprüfung vorhanden |
+| W11 | Language Models & Conversational Agents | folgt |
+| W12 | Retrieval Augmented Generation (RAG) | folgt |
+| W13 | Multimodal: Bilder und Videos erzeugen und auswerten | folgt |
+
+## Lernplan
+
+Zeitbudget: 4–6 Stunden pro Woche, in der letzten Woche mehr.
+
+| Block | Zeitraum | Inhalt | Meilenstein |
+|---|---|---|---|
+| **LN1-Transfer** | ab 16.11. | Was aus dem LN1 wieder gebraucht wird | Kernaufgaben (★) in `00_LN1_Transfer` ohne Hilfe gelöst |
+| **0 Python für LN2** | 16.–29.11. (parallel zu Block 1) | Code-Muster der Prüfung, viele kurze Übungen | 15 von 20 Übungen ohne Hilfe |
+| **1 LLMs & Prompting (W10)** | 16.–29.11. (parallel zu Block 0) | Theorie, AP1-Probeprüfung zuerst selbst lösen, dann besprechen | AP1 selbst gelöst mit mindestens 24/40 |
+| **2 Agents (W11)** | 30.11.–06.12. | sobald Slides vorliegen | Übungsaufgaben im Prüfungsformat gelöst |
+| **3 RAG (W12)** | 30.11.–06.12. | sobald Slides vorliegen | Übungsaufgaben im Prüfungsformat gelöst |
+| **4 Multimodal (W13) + Abschluss** | 07.–13.12. | W13 nacharbeiten, Generalprobe über alle AP | Probeprüfung unter Prüfungsbedingungen |
+
+## Inhalt des Repositorys
+
+| Ordner / Datei | Inhalt | Stand |
+|---|---|---|
+| `00_LN1_Transfer/` | `00_LN1_Transfer_Uebungen.ipynb` und `00_LN1_Transfer_Loesungen.ipynb`: 48 Aufgaben in 8 Stufen (Python-Bausteine, pandas, JSON, Regex, Rechnen, Güte, Fehlerjagd, Konzeptfragen) mit HR-Daten der fiktiven AlpenTech AG | fertig |
+| `Probepruefungen/AP1_Large_Language_Models/` | offizielle Übungsprüfung AP1 («WohnWerk») mit Musterlösung, Daten und ergänzender Lernkontrolle | fertig |
+| `01_Python_fuer_LN2/` | Block 0 | folgt |
+| `02_W10_LLM_Prompting/` | Block 1: Übungen, Code-Rezepte, Fehlerkatalog | folgt |
+| `tools/` | Skripte, die Daten und Notebooks erzeugen | |
+
+### Wichtig zur AP1-Probeprüfung
+
+Öffne `AP01_Large_Language_Models_Musterloesung.ipynb` und `Lecture_Concept_Fragen_und_Antworten.ipynb` **erst**,
+nachdem du `AP01_Large_Language_Models_Aufgaben.ipynb` selbst gelöst hast (Block 1, 60 Minuten, ohne Hilfe). Das
+ist die Standortbestimmung.
+
+## So arbeitest du mit den Übungen
+
+1. Jede Übung gibt es als **Übungen** und als **Lösungen**. Erst selbst lösen.
+2. Unter jeder Codezelle der Übungen steht eine aufklappbare **Kontrolle** mit der erwarteten Ausgabe.
+3. Aufgaben mit ★ sind das Kernprogramm.
+4. Notebooks immer aus ihrem eigenen Ordner starten, damit die Datendateien gefunden werden.
+
+## Umgebung
+
+Das Repository startet in **GitHub Codespaces** mit derselben Umgebung wie die Prüfungsumgebung des LNW I
+(Python 3.12, gleiche Paketversionen, PostgreSQL). Wie an der Prüfung sind KI-Assistenten (Copilot usw.) und die
+automatische Code-Vervollständigung **ausgeschaltet**, damit du unter Prüfungsbedingungen übst.
+
+1. Auf GitHub: **Code → Codespaces → Create codespace on main** (Settings Sync ausgeschaltet).
+2. Warten, bis das Setup fertig ist (Pakete installiert, Datenbank gestartet).
+3. Notebook öffnen, Kernel «Python 3» wählen, Zellen von oben nach unten ausführen.
+
+Datenbank (nur falls ein Arbeitspaket sie braucht): Host `localhost`, Port `5432`, Datenbank `postgres`,
+Benutzer `pgadmin`, Passwort `geheim`.
+
+Sobald das offizielle Repository für den LNW II vorliegt, werden `requirements.txt` und `.devcontainer/` daran
+angeglichen.
+
+## Notebooks neu erzeugen
+
+```bash
+python tools/generate_ln1_transfer_data.py   # Daten für 00_LN1_Transfer
+python tools/build_ln1_transfer.py           # Übungen und Lösungen bauen und ausführen
+```
+
+Bei jedem Push führt GitHub Actions alle Lösungs-Notebooks aus (`.github/workflows/loesungen.yml`).
