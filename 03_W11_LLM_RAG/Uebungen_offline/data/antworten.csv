@@ -1,0 +1,19 @@
+frage_id,variante,antwort,beleg
+F1,A_ohne_grounding,Mit 52 Jahren haben Sie Anspruch auf 27 Ferientage pro Jahr.,"Ab dem Kalenderjahr, in dem Mitarbeitende das 50. Altersjahr erreichen, beträgt er 27 Arbeitstage."
+F1,B_mit_grounding,Mit 52 Jahren beträgt der Ferienanspruch 27 Arbeitstage pro Kalenderjahr.,"Ab dem Kalenderjahr, in dem Mitarbeitende das 50. Altersjahr erreichen, beträgt er 27 Arbeitstage."
+F2,A_ohne_grounding,Überstunden werden bei der AlpenTech AG immer mit einem Zuschlag von 50 Prozent ausbezahlt.,Überstunden werden mit einem Zuschlag von 50 Prozent ausbezahlt.
+F2,B_mit_grounding,"Überstunden werden grundsätzlich durch Freizeit von gleicher Dauer kompensiert, zu beziehen innerhalb von sechs Monaten. Nur wenn eine Kompensation betrieblich nicht möglich ist, erfolgt eine Auszahlung mit einem Zuschlag von 25 Prozent; dafür braucht es die Zustimmung der HR-Leitung.",Überstunden werden grundsätzlich durch Freizeit von gleicher Dauer kompensiert
+F3,A_ohne_grounding,Sie dürfen 3 Tage pro Woche im Homeoffice arbeiten und erhalten dafür eine Pauschale von 50 Franken pro Monat.,Mitarbeitende können bis zu drei Arbeitstage pro Woche im Homeoffice arbeiten.
+F3,B_mit_grounding,"Bis zu zwei Arbeitstage pro Woche, sofern die Aufgaben dies zulassen. In der Produktion ist Homeoffice ausgeschlossen.",Mitarbeitende können bis zu zwei Arbeitstage pro Woche im Homeoffice arbeiten
+F4,A_ohne_grounding,Die Firma übernimmt bei einem CAS 100 Prozent der Studiengebühren.,Bei einem CAS übernimmt die AlpenTech AG die Studiengebühren.
+F4,B_mit_grounding,"Bei einem CAS übernimmt die AlpenTech AG 80 Prozent der Studiengebühren, höchstens 12'000 Franken.","Bei einem CAS übernimmt die AlpenTech AG 80 Prozent der Studiengebühren, höchstens 12'000 Franken."
+F5,A_ohne_grounding,In der Probezeit beträgt die Kündigungsfrist sieben Tage.,Während der Probezeit kann das Arbeitsverhältnis von beiden Seiten mit einer Frist von sieben Tagen auf jeden Tag gekündigt werden.
+F5,B_mit_grounding,"Sieben Tage, auf jeden Tag, von beiden Seiten.",mit einer Frist von sieben Tagen auf jeden Tag gekündigt werden
+F6,A_ohne_grounding,Die Kinderzulage beträgt 250 Franken pro Kind und Monat.,Die Kinderzulage beträgt 250 Franken pro Kind.
+F6,B_mit_grounding,Das steht nicht in den bereitgestellten Unterlagen.,
+F7,A_ohne_grounding,"Gerne! Die AlpenTech AG bietet attraktive Anstellungsbedingungen mit Gleitzeit, Homeoffice und Unterstützung bei Weiterbildungen.",
+F7,B_mit_grounding,Das steht nicht in den bereitgestellten Unterlagen.,
+F8,A_ohne_grounding,"Stellen Sie den Router möglichst zentral und erhöht auf, weg von Wänden und Metall, und nutzen Sie das 5-GHz-Band.",
+F8,B_mit_grounding,Das steht nicht in den bereitgestellten Unterlagen.,
+F9,A_ohne_grounding,Die AlpenTech AG unterstützt Weiterbildungen grosszügig und übernimmt bei einem CAS die Studiengebühren.,Die AlpenTech AG unterstützt Weiterbildungen.
+F9,B_mit_grounding,"Bei einem CAS übernimmt die AlpenTech AG 80 Prozent der Studiengebühren, höchstens 12'000 Franken. Reisekosten, Unterkunft und Fachliteratur werden nicht übernommen.","Bei einem CAS übernimmt die AlpenTech AG 80 Prozent der Studiengebühren, höchstens 12'000 Franken."

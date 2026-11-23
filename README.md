@@ -17,8 +17,8 @@ Prüfung verboten.
 | Woche | Thema | Unterlagen |
 |---|---|---|
 | W10 | Arbeiten mit LLMs, Prompting (AP1) | Slides und Probeprüfung vorhanden |
-| W11 | Language Models & Conversational Agents | folgt |
-| W12 | Retrieval Augmented Generation (RAG) | folgt |
+| W11 | Language Models (Teil 1) und Retrieval Augmented Generation (Teil 2) | Slides und zwei Übungs-Repositories vorhanden |
+| W12 | RAG vertiefen | folgt |
 | W13 | Multimodal: Bilder und Videos erzeugen und auswerten | folgt |
 
 ## Lernplan
@@ -29,8 +29,8 @@ Zeitbudget: 4–6 Stunden pro Woche, in der letzten Woche mehr.
 |---|---|---|---|
 | **0 Python für LN2** | 16.–29.11. (parallel zu Block 1) | **Einstieg: `00_LN1_Transfer` Stufen 1–5** (Python-Bausteine, pandas, JSON, Regex, Rechnen), danach weitere kurze Übungen zu den Code-Mustern der Prüfung | Kernaufgaben (★) der Stufen 1–5 ohne Hilfe; 15 von 20 Zusatzübungen ohne Hilfe |
 | **1 LLMs & Prompting (W10)** | 16.–29.11. (parallel zu Block 0) | **Einstieg: `00_LN1_Transfer` Stufen 6–8** (Güte, Fehlerjagd, Konzeptfragen), dann Theorie W10 und `AP1_Rezepte.ipynb`; AP1-Probeprüfung in 2–3 Wochen | Kernaufgaben (★) der Stufen 6–8 ohne Hilfe; AP1-Probeprüfung mit mindestens 24/40 |
-| **2 Agents (W11)** | 30.11.–06.12. | sobald Slides vorliegen | Übungsaufgaben im Prüfungsformat gelöst |
-| **3 RAG (W12)** | 30.11.–06.12. | sobald Slides vorliegen | Übungsaufgaben im Prüfungsformat gelöst |
+| **2 Language Models & RAG (W11)** | 23.11.–06.12. | Theorie W10 und W11, Originalübungen der ZHAW mit Lösungen, Offline-Übungen und Rezepte W11 | Kernaufgaben (★) der W11-Übungen ohne Hilfe; AP1-Übungsprüfung bestanden |
+| **3 RAG vertiefen (W12)** | 30.11.–06.12. | sobald die Slides vorliegen; W11 Teil 2 hat RAG bereits eingeführt | Übungsaufgaben im Prüfungsformat gelöst |
 | **4 Multimodal (W13) + Abschluss** | 07.–13.12. | W13 nacharbeiten, Generalprobe über alle AP | Probeprüfung unter Prüfungsbedingungen |
 
 ## Inhalt des Repositorys
@@ -43,6 +43,9 @@ Zeitbudget: 4–6 Stunden pro Woche, in der letzten Woche mehr.
 | `02_W10_LLM_Prompting/AP1_Rezepte.ipynb` | Block 1: 28 Code-Rezepte zu AP1 mit Stichwörtern für Ctrl+F (Tokens, Kosten, Accuracy, Konsistenz, Zitate, JSON Schema, Prompt, Injection) | fertig |
 | `02_W10_LLM_Prompting/Uebungspruefung_HR/` | Block 1: zusätzliche Übungsprüfung AP1 mit HR-Daten (40 Punkte, Aufgaben und Musterlösung, eigener Datensatz) | fertig |
 | `02_W10_LLM_Prompting/` | Block 1: Fehlerkatalog AP1 | folgt |
+| `03_W11_LLM_RAG/Original_ZHAW/` | Woche 11: die beiden Originalübungen der ZHAW (LLM-Intro, RAG-with-vector) samt Daten, je mit Lösungs-Notebook zu allen TODOs | fertig |
+| `03_W11_LLM_RAG/Uebungen_offline/` | Woche 11: 36 Aufgaben im Prüfungsformat ohne Modellaufruf (Chunking, Embeddings, Retrieval, Grounding, Antwortprüfung, Umformulieren, Decisions, Fehlerjagd, Konzeptfragen) | fertig |
+| `03_W11_LLM_RAG/W11_Rezepte.ipynb` | Woche 11: 17 Code-Rezepte mit Stichwörtern für Ctrl+F | fertig |
 | `CHAT_PROMPTS.md` | Start-Prompts für die Chats der einzelnen Blöcke | fertig |
 | `tools/` | Skripte, die Daten und Notebooks erzeugen | |
 
@@ -83,6 +86,13 @@ python tools/build_ln1_transfer.py           # Übungen und Lösungen bauen und 
 python tools/build_ap1_rezepte.py            # Rezept-Notebook AP1 bauen und ausführen
 python tools/build_block0.py                 # Block 0: Übungen und Lösungen
 python tools/build_ap1_uebungspruefung_hr.py # Übungsprüfung AP1 (HR); Daten: siehe Kopf des Skripts
+
+# Woche 11
+python tools/generate_w11_data.py              # HR-Daten für die Offline-Übungen
+python tools/build_w11_uebungen.py             # Übungen und Lösungen W11
+python tools/build_w11_rezepte.py              # Rezept-Notebook W11
+python tools/build_w11_originale_loesungen.py  # Lösungen zu den ZHAW-Originalübungen
 ```
 
-Bei jedem Push führt GitHub Actions alle Lösungs-Notebooks aus (`.github/workflows/loesungen.yml`).
+Bei jedem Push führt GitHub Actions alle Lösungs-Notebooks aus (`.github/workflows/loesungen.yml`). Ausgenommen
+sind die Lösungen zu den ZHAW-Originalübungen (`*_Loesung.ipynb`): Sie rufen APIs auf und brauchen Schlüssel.

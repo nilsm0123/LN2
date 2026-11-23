@@ -21,6 +21,8 @@ jobs:
       - name: Bibliotheken installieren
         run: pip install -r requirements.txt
 
+      # Die Lösungen zu den Originalübungen (*_Loesung.ipynb, Einzahl) sind absichtlich
+      # nicht erfasst: Sie rufen APIs auf und brauchen Schlüssel.
       - name: Lösungs-Notebooks ausführen (jeweils im eigenen Ordner)
         run: |
           fehler=""

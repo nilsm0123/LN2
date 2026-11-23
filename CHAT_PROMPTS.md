@@ -54,41 +54,55 @@ Bitte in dieser Reihenfolge, Meilenstein für Meilenstein mit meiner Bestätigun
 Verrate Lösungen der beiden Übungsprüfungen nicht, bevor ich meine eigene Lösung geschickt habe.
 ```
 
-## Chat «LN2 Block 2 – W11 Language Models & Conversational Agents»
+## Chat «LN2 Block 2 – W11 Language Models & RAG»
 
 ```text
-LN2 Block 2 – Woche 11: Language Models & Conversational Agents.
+LN2 Block 2 – Woche 11: Language Models (Teil 1) und Retrieval Augmented Generation (Teil 2).
 
-Kontext: Repo nilsm0123/LN2 (bitte hinzufügen und README.md lesen). Die Slides von Woche 11 habe ich ins
-Projekt hochgeladen [Dateiname ergänzen]; falls vorhanden hängt die Probeprüfung dazu an.
-Rahmen wie bisher: Prüfung 14.12.2026, Teil A/B/C, kein Modellaufruf im Prüfungsnotebook, KI verboten.
+Kontext: Repo nilsm0123/LN2 (bitte hinzufügen, README.md und 03_W11_LLM_RAG/README.md lesen).
+Projektdateien: Slides_MSC_Data_Science_Week_11_EN.pdf, Slides_MSC_Data_Science_Week_11_Part2_EN.pdf,
+LN2_Theorie_0_Transfer_aus_LN1. Prüfung LN2 am 14.12.2026, Format wie LN1 (Teil A/B/C), im
+Prüfungsnotebook wird kein Modell aufgerufen, generative KI verboten.
 
-Bitte gleich vorgehen wie in Block 1 (W10), Meilenstein für Meilenstein mit meiner Bestätigung:
-1. Zuerst sagen, was aus W11 prüfungsrelevant ist und zu welchem Arbeitspaket (AP) es gehört.
-2. Theorie mit HR-Beispielen erklären und als Projektdokument «LN2_Theorie_2_W11_…» ablegen.
-3. Im Repo unter 03_W11_…/ erstellen: Rezept-Notebook (Stichwörter für Ctrl+F), Übungen und Lösungen
-   (zwei Niveaus, nicht schwerer als die offizielle Probeprüfung), Fehlerkatalog, eine Übungsprüfung
-   mit HR-Daten. Gleiche Bauweise wie tools/nbbau.py; alle Lösungen ausführen und prüfen.
-4. Abdeckung prüfen: für jede Code- und Aufgabenvariante der Probeprüfung ein Rezept und eine Übung.
+Material für diesen Block (ist schon vorhanden):
+- 03_W11_LLM_RAG/Original_ZHAW/ – die beiden Originalübungen der ZHAW, je mit Lösungs-Notebook
+  (nicht ausgeführt, da API-Keys nötig)
+- 03_W11_LLM_RAG/Uebungen_offline/W11_Uebungen.ipynb – 36 Aufgaben im Prüfungsformat
+- 03_W11_LLM_RAG/W11_Rezepte.ipynb – 17 Code-Rezepte
+- 00_LN1_Transfer, Stufen 6–8 (Güte, Fehlerjagd, Konzeptfragen)
 
-Zeitbudget: ca. 5 Stunden für diesen Block. Sag mir, welche Aufgaben Kernprogramm sind.
+Bitte Meilenstein für Meilenstein, je mit meiner Bestätigung:
+1. Theorie W10 und W11 mit mir durcharbeiten (HR-Beispiele, kurze Kontrollfragen) und daraus das
+   Projektdokument «LN2_Theorie_1_W10_W11» erstellen: Nachschlagen für Teil A, Frage → Antwort in
+   1–2 Sätzen, mit Stichwortverzeichnis.
+2. Fehlerkatalog für W10 und W11 erstellen (Code-, Prompt-, Schema- und Retrieval-Fehler, mit
+   Einschätzung der Wahrscheinlichkeit und Verweis auf das passende Rezept), im Repo ablegen.
+3. Meine Lösungen der W11-Übungen und der AP1-Übungsprüfung (HR) korrigieren und bepunkten.
+4. Später: offizielle Übungsprüfung AP1 korrigieren, die ich unter Prüfungsbedingungen löse.
+5. Abdeckung prüfen: für jede Aufgabenvariante aus den Originalübungen und der AP1-Probeprüfung ein
+   Rezept und eine Übung; fehlende ergänzen.
+
+Verrate Lösungen der Übungsprüfungen nicht, bevor ich meine eigene Lösung geschickt habe.
 ```
 
-## Chat «LN2 Block 3 – W12 Retrieval Augmented Generation (RAG)»
+## Chat «LN2 Block 3 – W12 RAG vertiefen»
 
 ```text
-LN2 Block 3 – Woche 12: Retrieval Augmented Generation (RAG).
+LN2 Block 3 – Woche 12: RAG vertiefen.
 
-Kontext: Repo nilsm0123/LN2 (bitte hinzufügen und README.md lesen). Die Slides von Woche 12 habe ich ins
-Projekt hochgeladen [Dateiname ergänzen]; falls vorhanden hängt die Probeprüfung dazu an.
+Kontext: Repo nilsm0123/LN2 (bitte hinzufügen, README.md und 03_W11_LLM_RAG/README.md lesen). Die
+Slides von Woche 12 habe ich ins Projekt hochgeladen [Dateiname ergänzen]; falls vorhanden hängt die
+Probeprüfung dazu an. Wichtig: RAG wurde in Woche 11 Teil 2 bereits eingeführt, und dazu gibt es im
+Repo schon Übungen (03_W11_LLM_RAG) und Rezepte.
 Rahmen wie bisher: Prüfung 14.12.2026, Teil A/B/C, kein Modellaufruf im Prüfungsnotebook, KI verboten.
 
 Bitte gleich vorgehen wie in den Blöcken 1 und 2, Meilenstein für Meilenstein mit meiner Bestätigung:
-1. Zuerst sagen, was aus W12 prüfungsrelevant ist und welche Grundlagen ich dafür brauche
-   (z.B. Embeddings, Ähnlichkeit, evtl. SQL/PostgreSQL). Fehlende Grundlagen kurz mit Übungen nachholen.
+1. Zuerst abgleichen, was in W12 NEU ist gegenüber W11 Teil 2, und nur dafür Material bauen. Dazu
+   sagen, welche Grundlagen ich brauche (z.B. Vektordatenbank, pgvector, Evaluation) und fehlende
+   kurz mit Übungen nachholen.
 2. Theorie mit HR-Beispielen (z.B. Fragen zum Personalreglement) als Projektdokument «LN2_Theorie_3_W12_…».
 3. Im Repo unter 04_W12_…/: Rezept-Notebook, Übungen und Lösungen, Fehlerkatalog, Übungsprüfung mit
-   HR-Daten. Alle Lösungen ausführen und prüfen.
+   HR-Daten (gleiche Bauweise wie tools/nbbau.py). Alle Lösungen ausführen und prüfen.
 4. Abdeckung prüfen: für jede Variante der Probeprüfung ein Rezept und eine Übung.
 
 Zeitbudget: ca. 5 Stunden für diesen Block. Sag mir, welche Aufgaben Kernprogramm sind.

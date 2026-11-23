@@ -1,0 +1,7 @@
+chunk_id,name,type,probability,frage
+C13,beitrag_cas_genannt,predicate,0.97,Nennt der Text einen Beitrag der Firma an ein CAS?
+C13,obergrenze_genannt,predicate,0.94,Nennt der Text eine Obergrenze in Franken für den Beitrag?
+C13,reisekosten_uebernommen,predicate,0.04,"Sagt der Text, dass Reisekosten übernommen werden?"
+C13,kinderzulage_genannt,predicate,0.02,Nennt der Text die Höhe der Kinderzulage?
+C13,rueckzahlung_genannt,predicate,0.42,"Sagt der Text, dass Beiträge zurückgezahlt werden müssen?"
+C13,lohnempfehlung,refusal,,Soll die Person diese Weiterbildung machen?
