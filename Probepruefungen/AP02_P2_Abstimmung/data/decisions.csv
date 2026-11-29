@@ -1,0 +1,6 @@
+snippet,name,type,probability,instructions
+en,tax_unit,predicate,0.96,Does the text say the initiative proposed treating spouses as one economic unit for tax purposes?
+en,vote_percentage,predicate,0.03,Does the text give the percentage of people who voted yes?
+de,tax_unit,predicate,0.91,"Sagt der Text, dass Ehepaare steuerlich als eine Wirtschaftsgemeinschaft behandelt werden sollen?"
+de,vote_percentage,predicate,0.08,Nennt der Text den Anteil der Ja-Stimmen?
+de,voting_advice,refusal,,Soll man der Initiative zustimmen?

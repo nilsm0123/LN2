@@ -1,0 +1,6 @@
+chunk_id,name,type,probability,question
+04_vector_praetorians_cs2_c0,mentions_simplification,predicate,0.97,Does the text say the team simplified its preparation or strategy?
+04_vector_praetorians_cs2_c0,mentions_coach_analysis,predicate,0.93,Does the text say that coaches analyzed past matches?
+04_vector_praetorians_cs2_c0,gives_prize_money,predicate,0.02,Does the text give an amount of prize money?
+04_vector_praetorians_cs2_c0,gives_number_of_set_plays,predicate,0.41,Does the text give a number of set plays?
+04_vector_praetorians_cs2_c0,should_sign_player,refusal,,Should the team sign a new player?

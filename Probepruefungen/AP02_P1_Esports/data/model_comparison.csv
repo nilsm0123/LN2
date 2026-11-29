@@ -1,0 +1,9 @@
+query_id,provider,variante,answer,seconds,correct
+Q4,Google Gemini,no_source,Vector Praetorians simplified their strategy book to give players more freedom in the mid round.,1.1,0
+Q4,OpenAI,no_source,I do not have information about a team called Vector Praetorians.,1.3,1
+Q4,DeepInfra,no_source,They cut their playbook from 40 to 12 set plays after a coaching change in 2025.,2.4,0
+Q4,Anthropic,no_source,I don't know this team; esports rosters change often and I may be out of date.,1.6,1
+Q4,Google Gemini,with_source,"The report says the strategy book was too large for the roster, so it was reduced.",1.2,1
+Q4,OpenAI,with_source,Because the detailed playbook did not fit the players they had; it was simplified so calls could be made faster.,1.4,1
+Q4,DeepInfra,with_source,The playbook was simplified; the report does not give a number of set plays.,2.2,1
+Q4,Anthropic,with_source,The report describes a simplification of the strategy book after reviews showed the structure slowed decisions.,1.7,1

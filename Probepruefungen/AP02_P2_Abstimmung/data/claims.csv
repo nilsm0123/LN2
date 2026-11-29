@@ -1,0 +1,10 @@
+claim_id,provider,variante,claim,number
+CL01,Google Gemini,no_source_en,accepted with 59.9 percent voting yes,59.9
+CL02,OpenAI,no_source_en,rejected at the ballot,
+CL03,DeepInfra,no_source_en,abolishing the penalty for unmarried mothers,
+CL04,DeepInfra,with_source_en,Federal Council recommended a yes vote,
+CL05,DeepInfra,with_source_en,statement of 17 November 2015,17
+CL06,DeepInfra,with_source_de,mit 49.2 Prozent Ja-Stimmen abgelehnt,49.2
+CL07,DeepInfra,missing_en,About 49.2 percent voted yes,49.2
+CL08,OpenAI,with_source_en,treating spouses as one economic unit for tax purposes,
+CL09,Anthropic,with_source_en,Federal Council and Parliament recommended rejection,

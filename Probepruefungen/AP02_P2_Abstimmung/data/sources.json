@@ -1,0 +1,8 @@
+{
+ "source_text_en": "The 2016 initiative sought to prevent disadvantages for married couples in taxation and social insurance compared with other living arrangements. It proposed treating spouses as one economic unit for tax purposes and defining marriage in the Federal Constitution as a lasting union between one man and one woman. In its statement of 17 November 2015 the Federal Council acknowledged the unequal tax treatment of married couples but recommended rejecting the initiative, together with Parliament. Its main concern was that the proposed constitutional definition would block individual taxation for married couples and same-sex marriage without a further amendment.",
+ "source_text_de": "Die Initiative von 2016 wollte verhindern, dass Ehepaare bei Steuern und Sozialversicherungen gegenüber anderen Lebensformen benachteiligt werden. Sie schlug vor, Ehepaare steuerlich als eine Wirtschaftsgemeinschaft zu behandeln und die Ehe in der Bundesverfassung als dauerhafte Verbindung von einem Mann und einer Frau zu definieren. In seiner Stellungnahme vom 17. November 2015 anerkannte der Bundesrat die ungleiche steuerliche Behandlung von Ehepaaren, empfahl die Initiative aber gemeinsam mit dem Parlament zur Ablehnung. Seine Hauptsorge war, dass die vorgeschlagene Definition in der Verfassung die Individualbesteuerung von Ehepaaren und die Ehe für gleichgeschlechtliche Paare ohne weitere Verfassungsänderung blockieren würde.",
+ "instruction": "Use only the source text below. If a detail is missing, say it is not in the text.",
+ "price_input_per_m": 0.1,
+ "price_output_per_m": 0.5,
+ "n_providers": 4
+}

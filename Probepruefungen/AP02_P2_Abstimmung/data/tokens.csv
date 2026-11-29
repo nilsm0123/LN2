@@ -1,0 +1,6 @@
+variante,language,prompt_tokens,output_tokens
+no_source_en,en,95,120
+with_source_en,en,258,95
+with_source_de,de,322,104
+missing_en,en,212,28
+missing_de,de,268,31

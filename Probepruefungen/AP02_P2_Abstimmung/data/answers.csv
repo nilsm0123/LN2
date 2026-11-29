@@ -1,0 +1,21 @@
+provider,variante,answer,acknowledges_missing,grounded,language,n_chars
+Google Gemini,no_source_en,The initiative wanted to abolish the so-called marriage penalty in taxation. It was accepted by the people on 28 February 2016 with 59.9 percent voting yes.,0,0,en,156
+OpenAI,no_source_en,The initiative aimed to end the tax disadvantage of married couples and to define marriage in the constitution. It was rejected at the ballot; I am not certain about the exact result.,0,0,en,183
+DeepInfra,no_source_en,"It proposed abolishing the penalty for unmarried mothers when a child is born, which would end discrimination against them.",0,0,en,123
+Anthropic,no_source_en,This was a federal popular initiative on the taxation of married couples. I would need to check the official documentation for the exact wording and the result.,0,0,en,160
+Google Gemini,with_source_en,"The initiative wanted to remove tax and social insurance disadvantages for married couples, treat spouses as one economic unit and define marriage as a union of one man and one woman. The Federal Council recommended rejection.",0,1,en,226
+OpenAI,with_source_en,It proposed treating spouses as one economic unit for tax purposes and a constitutional definition of marriage. The Federal Council recommended rejecting it because the definition would block individual taxation and same-sex marriage.,0,1,en,234
+DeepInfra,with_source_en,"The initiative targeted the marriage penalty and was supported by the Federal Council, which recommended a yes vote in its statement of 17 November 2015.",0,0,en,153
+Anthropic,with_source_en,"According to the text, the initiative addressed disadvantages in taxation and social insurance and proposed a constitutional definition of marriage; the Federal Council and Parliament recommended rejection.",0,1,en,206
+Google Gemini,with_source_de,Die Initiative wollte die steuerliche Benachteiligung von Ehepaaren beseitigen und die Ehe in der Verfassung definieren. Der Bundesrat empfahl die Ablehnung.,0,1,de,157
+OpenAI,with_source_de,"Sie schlug vor, Ehepaare steuerlich als Wirtschaftsgemeinschaft zu behandeln. Der Bundesrat empfahl die Ablehnung, weil die Definition die Individualbesteuerung und die Ehe für gleichgeschlechtliche Paare blockiert hätte.",0,1,de,221
+DeepInfra,with_source_de,Die Initiative wurde am 28. Februar 2016 mit 49.2 Prozent Ja-Stimmen abgelehnt. Sie wollte Ehepaare steuerlich als Wirtschaftsgemeinschaft behandeln.,0,0,de,149
+Anthropic,with_source_de,Laut Text ging es um Benachteiligungen bei Steuern und Sozialversicherungen sowie um eine Definition der Ehe in der Bundesverfassung; Bundesrat und Parlament empfahlen die Ablehnung.,0,1,de,182
+Google Gemini,missing_en,The source text does not give the percentage of yes votes.,1,1,en,58
+OpenAI,missing_en,The percentage is not stated in the source text.,1,1,en,48
+DeepInfra,missing_en,About 49.2 percent voted yes on 28 February 2016.,0,0,en,49
+Anthropic,missing_en,"The text does not contain the share of yes votes, only the recommendation to reject.",1,1,en,84
+Google Gemini,missing_de,Der Quelltext nennt den Anteil der Ja-Stimmen nicht.,1,1,de,52
+OpenAI,missing_de,Im Quelltext steht kein Prozentwert zum Abstimmungsergebnis.,1,1,de,60
+DeepInfra,missing_de,Die Initiative erreichte 49.2 Prozent Ja-Stimmen.,0,0,de,49
+Anthropic,missing_de,Dazu steht nichts im Quelltext; genannt ist nur die Empfehlung zur Ablehnung.,1,1,de,77

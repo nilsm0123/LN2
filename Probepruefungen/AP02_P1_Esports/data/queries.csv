@@ -1,0 +1,10 @@
+query_id,query,typ,gold_chunk_id
+Q1,How did Phantom Signal improve after early losses?,answerable,01_phantom_signal_valorant_c2
+Q2,What role did communication protocols play in Neon Assembly's turnaround?,answerable,03_neon_assembly_valorant_c5
+Q3,What strategic changes helped Iron Tide recover from bad starts?,answerable,02_iron_tide_cs2_c6
+Q4,Why did Vector Praetorians simplify their strategy book?,answerable,04_vector_praetorians_cs2_c0
+Q5,How did Midnight Orbit stabilize communication after coaching changes?,answerable,05_midnight_orbit_valorant_c5
+Q6,How much prize money did Iron Tide win in 2026?,gap,
+Q7,Tell me more.,vague,
+Q8,How can I optimize my home Wi-Fi router placement?,out_of_scope,
+Q9,More details about: Why did Vector Praetorians simplify their strategy book?,rewritten,04_vector_praetorians_cs2_c0
