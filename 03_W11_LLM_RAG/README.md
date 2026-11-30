@@ -65,3 +65,7 @@ python tools/build_w11_rezepte.py              # Rezept-Notebook
 python tools/build_w11_originale_loesungen.py  # Lösungen zu den Originalübungen
 python tools/check_w11_chunks.py               # Chunk-Zahlen für die Begründung zu TODO 1
 ```
+
+## Fortsetzung
+
+Woche 12 (Tokens, Embeddings, Knowledge Graph, Evaluation) liegt in `../04_W12_RAG_Eval/`.

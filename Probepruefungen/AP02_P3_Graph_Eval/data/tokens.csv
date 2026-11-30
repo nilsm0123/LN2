@@ -1,0 +1,7 @@
+text_id,text,model,tokens,n_tokens
+T1,Prämienverbilligung,all-MiniLM-L6-v2,[CLS]|pr|##am|##ien|##ver|##bill|##ig|##ung|[SEP],9
+T1,Prämienverbilligung,paraphrase-multilingual-MiniLM-L12-v2,<s>|▁Prämien|verbilligung|</s>,4
+T2,Krankenkassenprämien,all-MiniLM-L6-v2,[CLS]|krank|##en|##kas|##sen|##pr|##am|##ien|[SEP],9
+T2,Krankenkassenprämien,paraphrase-multilingual-MiniLM-L12-v2,<s>|▁Kranken|kassen|prämien|</s>,5
+T3,health insurance premiums,all-MiniLM-L6-v2,[CLS]|health|insurance|premiums|[SEP],5
+T3,health insurance premiums,paraphrase-multilingual-MiniLM-L12-v2,<s>|▁health|▁insurance|▁premium|s|</s>,6

@@ -4,3 +4,6 @@ __pycache__/
 
 # eigene Notizen zu echten Prüfungen nicht einchecken
 MEP_*/
+
+# Übungsdateien aus W12 (FAISS-Index speichern/laden)
+faiss_uebung/

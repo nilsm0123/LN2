@@ -1,0 +1,16 @@
+[
+ {
+  "model": "sentence-transformers/all-MiniLM-L6-v2",
+  "dimension": 384,
+  "max_seq_length": 256,
+  "tokenizer": "WordPiece",
+  "sprachen": "Englisch"
+ },
+ {
+  "model": "sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2",
+  "dimension": 384,
+  "max_seq_length": 128,
+  "tokenizer": "SentencePiece",
+  "sprachen": "über 50 Sprachen"
+ }
+]

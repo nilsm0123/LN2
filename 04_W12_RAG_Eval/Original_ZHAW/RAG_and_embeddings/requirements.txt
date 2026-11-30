@@ -1,0 +1,12 @@
+faiss-cpu
+langchain-text-splitters
+matplotlib
+numpy
+openai
+PyPDF2
+python-dotenv
+sentence-transformers
+umap-learn>=0.6
+jupyterlab
+ipykernel
+ipywidgets

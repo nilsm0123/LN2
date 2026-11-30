@@ -1,0 +1,9 @@
+text_id,text,model,tokens,n_tokens
+K1,How did Iron Tide recover after bad starts?,all-MiniLM-L6-v2,[CLS]|how|did|iron|tide|recover|after|bad|starts|?|[SEP],11
+K1,How did Iron Tide recover after bad starts?,paraphrase-multilingual-MiniLM-L12-v2,<s>|▁How|▁did|▁Iron|▁Ti|de|▁recover|▁after|▁bad|▁start|s|?|</s>,13
+K2,Wie hat das Team dem neuen Spieler Vertrauen gegeben?,all-MiniLM-L6-v2,[CLS]|wie|hat|das|team|dem|neue|##n|spiel|##er|ve|##rt|##rau|##en|ge|##ge|##ben|?|[SEP],19
+K2,Wie hat das Team dem neuen Spieler Vertrauen gegeben?,paraphrase-multilingual-MiniLM-L12-v2,<s>|▁Wie|▁hat|▁das|▁Team|▁dem|▁neuen|▁Spieler|▁Vertrauen|▁gegeben|?|</s>,12
+K3,Heiratsstrafe,all-MiniLM-L6-v2,[CLS]|he|##ira|##ts|##stra|##fe|[SEP],7
+K3,Heiratsstrafe,paraphrase-multilingual-MiniLM-L12-v2,<s>|▁Heirat|s|straf|e|</s>,6
+K4,Midnight Orbit integrated Finch,all-MiniLM-L6-v2,[CLS]|midnight|orbit|integrated|finch|[SEP],6
+K4,Midnight Orbit integrated Finch,paraphrase-multilingual-MiniLM-L12-v2,<s>|▁Mid|night|▁Orbit|▁integra|ted|▁Fin|ch|</s>,9

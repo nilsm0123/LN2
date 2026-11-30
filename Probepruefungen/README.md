@@ -8,6 +8,7 @@ Teil B Fehleranalyse (16), Teil C Code ergänzen (12). In keiner wird ein Modell
 | `AP1_Large_Language_Models/` | AP01 | **offiziell, von der ZHAW** | Prompting, Konsistenz, Kosten, Belege | Reviews «WohnWerk» |
 | `AP02_P1_Esports/` | AP02 | ZHAW-Übung `RAG-with-vector` | Chunking, Retrieval, Grounding, Belege, Decisions | die echten fünf Team-PDFs |
 | `AP02_P2_Abstimmung/` | AP02 | ZHAW-Übung `LLM-Intro` | vier Anbieter, mit/ohne Quelltext, Deutsch/Englisch, Tokens und Kosten | Volksinitiative 2016 |
+| `AP02_P3_Graph_Eval/` | AP02 | ZHAW-Übungen W12 `RAG-graphs-and-eval`, `RAG-and-embeddings` | Tokenizer und Token-Limit, Graph-Filter, hit@k/precision@k/recall@k, Rewrite, Schwelle, Folgefrage mit Verlauf, Decision Model | Abstimmungsbüchlein 2016–2026 |
 
 Zusätzlich liegt in `02_W10_LLM_Prompting/Uebungspruefung_HR/` eine weitere Übungsprüfung zum AP01 mit HR-Daten.
 
@@ -34,4 +35,8 @@ Embeddings; nur die Bedeutung ist gröber erfasst.
 ```bash
 python tools/generate_ap02_esports_data.py && python tools/build_ap02_esports.py
 python tools/generate_ap02_abstimmung_data.py && python tools/build_ap02_abstimmung.py
+python tools/generate_w12_data.py && python tools/generate_ap02_p3_data.py && python tools/build_ap02_p3.py
 ```
+
+`AP02_P3_Graph_Eval/attrappen.py` ist eine Kopie von `04_W12_RAG_Eval/Uebungen_offline/attrappen.py` (Attrappen für
+Chat-Client und Decisions API mit derselben Schnittstelle wie das Original).

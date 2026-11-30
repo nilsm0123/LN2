@@ -53,7 +53,10 @@ def baue_paar(inhalt, setup, ordner, datei_ueb, datei_loes, hilfscode="",
         def fehlerausgabe(code):
             puffer = io.StringIO()
             with contextlib.redirect_stdout(puffer):
-                exec(code, dict(ns))
+                try:
+                    exec(code, dict(ns))
+                except Exception as fehler:  # Absturz zeigen statt den Build abzubrechen
+                    print(f"{type(fehler).__name__}: {fehler}")
             return puffer.getvalue().rstrip()
 
         def aufgabentext(e):

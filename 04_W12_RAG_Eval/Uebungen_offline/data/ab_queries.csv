@@ -1,0 +1,14 @@
+query_id,typ,question,rewrite,hyde,gold_chunk_id,initiative
+G1,graph,Wie stimmten Nationalrat und Ständerat über die Initiativen zur Gesundheit ab?,,,,
+G2,graph,Was sagte der Bundesrat 2016 zur Besteuerung von Ehepaaren?,,,,
+E1,eval,Ab welchem Einkommen sind Zweiverdienerehepaare ohne Kinder benachteiligt?,Heiratsstrafe Initiative 2016 Zweiverdienerehepaare Nettoerwerbseinkommen Mehrbelastung direkte Bundessteuer,,H2016-p6-1,H2016
+E2,eval,Wie viel würde die 13. AHV-Rente bei ihrer Einführung kosten?,13. AHV-Rente Kosten Einführung Milliarden Franken Finanzierung AHV,,A2024-p4-1,A2024
+E3,eval,Warum ist die Initiative für Bundesrat und Parlament zu starr?,Renteninitiative Rentenalter mathematische Formel Automatismus Bundesrat Parlament Nein,,R2024-p7-0,R2024
+E4,eval,Wer müsste die Prämienverbilligung bei der Prämien-Entlastungs-Initiative finanzieren?,Prämien-Entlastungs-Initiative Prämienverbilligung Bund zwei Drittel Kantone Finanzierung Prämien,,P2024-p13-0,P2024
+E5,eval,Was schützt das Grundrecht auf körperliche Unversehrtheit?,Initiative Freiheit und körperliche Unversehrtheit Grundrecht Zustimmung Eingriffe Staat,,U2024-p8-1,U2024
+E6,eval,Wie viele Tonnen Feuerwerk wurden 2025 in der Schweiz verbraucht?,Feuerwerksinitiative Verbrauch Feuerwerkskörper Tonnen 2025 Feuerwerk,,F2026-p28-0,F2026
+E7,eval,Was geschah nach der Annahme der Initiative?,Durchsetzungsinitiative Ausschaffungsinitiative 2010 angenommen Umsetzung Parlament Gesetze Ausländer,Nach der Annahme der Ausschaffungsinitiative 2010 musste das Parlament die Verfassung innert fünf Jahren umsetzen und die Gesetze zur Ausschaffung krimineller Ausländer anpassen. Die Initianten reichten zusätzlich die Durchsetzungsinitiative ein.,D2016-p15-0,D2016
+E8,eval,Wozu dienen Derivate im Handel mit Agrarrohstoffen?,Initiative Keine Spekulation mit Nahrungsmitteln Agrarrohstoffe Derivate Preisschwankungen Finanzmärkte,"Derivate sind Instrumente an den Finanzmärkten. Bauern, Händler und Hersteller von Agrarrohstoffen sichern damit Preise ab, weil Rohstoffpreise wegen Dürre oder Frost stark schwanken. Die Initiative will die Spekulation mit Nahrungsmitteln verbieten.",S2016-p29-0,S2016
+H1,hybrid,Mit welchem Slogan wirbt das Komitee für AHVx13?,,,,A2024
+N1,negativ,Wann findet das nächste Eidgenössische Schwingfest statt?,,,,
+N2,negativ,Wie viele Ferientage haben Lernende in der Schweiz?,,,,

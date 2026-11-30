@@ -1,0 +1,13 @@
+google-genai
+langchain-text-splitters
+matplotlib
+networkx
+numpy
+openai
+pandas
+PyPDF2
+python-dotenv
+requests
+jupyterlab
+ipykernel
+ipywidgets

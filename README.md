@@ -14,7 +14,7 @@ Alle Übungsdaten sind frei erfunden. Die Theoriedokumente zum Nachschlagen lieg
 | AP | Semesterwoche | Thema | Quellen | Material hier | Stand |
 |---|---|---|---|---|---|
 | **AP01** | W10 | Arbeiten mit LLMs, Prompting | Slides W10, offizielle Übungsprüfung | `02_W10_LLM_Prompting/`, `Probepruefungen/AP1_Large_Language_Models/` | vollständig |
-| **AP02** | W11 + W12 | Language Models vergleichen, Retrieval Augmented Generation | Slides W11 (2 Teile), Repos `LLM-Intro` und `RAG-with-vector`; W12 fehlt noch | `03_W11_LLM_RAG/`, `Probepruefungen/AP02_P1_Esports/`, `Probepruefungen/AP02_P2_Abstimmung/` | W11 vollständig, W12 offen |
+| **AP02** | W11 + W12 | Language Models vergleichen, Retrieval Augmented Generation | Slides W11 und W12 (je 2 Teile), Repos `LLM-Intro`, `RAG-with-vector`, `RAG-and-embeddings`, `RAG-graphs-and-eval` | `03_W11_LLM_RAG/`, `04_W12_RAG_Eval/`, `Probepruefungen/AP02_P1_Esports/`, `AP02_P2_Abstimmung/`, `AP02_P3_Graph_Eval/` | vollständig |
 | **AP03** | W13 | Multimodal: Bilder und Videos erzeugen und auswerten | Slides W13 fehlen noch | folgt | offen |
 
 Dazu zwei kleine **Verstehensblöcke**, in denen nichts selbst geschrieben wird:
@@ -50,14 +50,14 @@ Aufgabensammlungen, dann die zweite Probeprüfung je AP, nie die Theorie und nie
 | 6 | Block P lesen (`Python_Kompakt.ipynb`) | 0.75 h |
 | 7 | AP02: Probeprüfung «Esports» lösen, 60 Min. | 1.5 h |
 | 8 | AP02: Probeprüfung «Abstimmung» lösen, 60 Min. | 1.5 h |
-| 9 | AP02: W12 nacharbeiten, sobald die Slides da sind (nur was gegenüber W11 neu ist) | 1.5 h |
+| 9 | AP02: W12 nacharbeiten (`04_W12_RAG_Eval/`: Originale lesen, Übungen ★, dann Probeprüfung P3) | 2.5 h |
 | 10 | AP03: W13 nacharbeiten, sobald die Slides da sind | 1.5 h |
 | 11 | **Prüfungs-Navigator** durchgehen und ergänzen (siehe unten) | 1.0 h |
 | 12 | Generalprobe über alle drei AP, bis Freitag 11.12. | 2.0 h |
 | 13 | Persönliche Fehlerliste wiederholen, Unterlagen bereitstellen (bis Samstag 12.12.) | 1.0 h |
 
-**Risiko:** Die Slides zu W12 und W13 kommen erst am 30.11. und am 07.12. Alles, was nicht von ihnen abhängt, sollte
-darum vorher erledigt sein.
+**Risiko:** Die Slides zu W13 kommen erst am 07.12. Alles, was nicht von ihnen abhängt, sollte darum vorher erledigt
+sein. W12 ist seit dem 30.11. eingearbeitet.
 
 ## Prüfungs-Navigator (Schlussleistung)
 
@@ -69,8 +69,8 @@ Aufgabe, kopierst die Zelle und passt nur die Variablennamen an.
 
 Aufbau: Übersichtstabelle (Stichwort → Nummer), dann die Rezepte nach Thema; zu jedem Rezept die typische
 Aufgabenstellung, der Code, Varianten und die typische Falle. Er fasst zusammen, was heute in `AP1_Rezepte.ipynb`
-(28 Rezepte), `W11_Rezepte.ipynb` (17 Rezepte) und den beiden Kompakt-Blöcken verteilt steht, und ergänzt W12 und
-W13.
+(28 Rezepte), `W11_Rezepte.ipynb` (17 Rezepte), `W12_Rezepte.ipynb` (25 Rezepte) und den beiden Kompakt-Blöcken
+verteilt steht, und ergänzt W13.
 
 ## Inhalt des Repositorys
 
@@ -88,7 +88,11 @@ W13.
 | `03_W11_LLM_RAG/W11_Rezepte.ipynb` | **AP02:** 17 Code-Rezepte mit Stichwörtern | fertig |
 | `Probepruefungen/AP02_P1_Esports/` | **AP02:** Probeprüfung aus `RAG-with-vector`, 40 Punkte, mit Musterlösung | fertig |
 | `Probepruefungen/AP02_P2_Abstimmung/` | **AP02:** Probeprüfung aus `LLM-Intro`, 40 Punkte, mit Musterlösung | fertig |
-| `04_W12_…/`, `05_W13_…/` | AP02 Teil 2 und AP03 | folgt |
+| `04_W12_RAG_Eval/Original_ZHAW/` | **AP02:** die beiden ZHAW-Übungen zu W12 (`RAG-and-embeddings`, `RAG-graphs-and-eval`) mit Lösungen zu allen TODOs | fertig |
+| `04_W12_RAG_Eval/Uebungen_offline/` | **AP02:** 50 Aufgaben zu W12 ohne Modellaufruf (mit Attrappen für Embedder, Chat und Decisions) | fertig |
+| `04_W12_RAG_Eval/W12_Rezepte.ipynb` | **AP02:** 25 Code-Rezepte zu W12 mit Stichwörtern | fertig |
+| `Probepruefungen/AP02_P3_Graph_Eval/` | **AP02:** Probeprüfung zu W12 (Graph, Evaluation, Tokens, Messages, Decisions), 40 Punkte | fertig |
+| `05_W13_…/` | AP03 | folgt |
 | `PRUEFUNGS_NAVIGATOR.ipynb` | Schlussleistung, siehe oben | folgt |
 | `CHAT_PROMPTS.md` | Start-Prompts für die Chats je Block | fertig |
 | `tools/` | Skripte, die Daten und Notebooks erzeugen | |
@@ -135,6 +139,12 @@ python tools/build_w11_rezepte.py
 python tools/build_w11_originale_loesungen.py
 python tools/generate_ap02_esports_data.py && python tools/build_ap02_esports.py
 python tools/generate_ap02_abstimmung_data.py && python tools/build_ap02_abstimmung.py
+
+# AP02 (Woche 12)
+python tools/build_w12_originale_loesungen.py
+python tools/generate_w12_data.py && python tools/build_w12_uebungen.py
+python tools/build_w12_rezepte.py
+python tools/generate_ap02_p3_data.py && python tools/build_ap02_p3.py
 ```
 
 Bei jedem Push führt GitHub Actions alle Lösungs-Notebooks aus (`.github/workflows/loesungen.yml`). Ausgenommen

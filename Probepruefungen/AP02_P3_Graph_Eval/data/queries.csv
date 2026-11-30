@@ -1,0 +1,13 @@
+query_id,typ,question,rewrite,gold_chunk_id,initiative
+P1,eval,Sind Ehepaare bei den Sozialversicherungen benachteiligt?,Heiratsstrafe Initiative 2016 Sozialversicherungen AHV Plafonierung Ehepaare Benachteiligung,H2016-p13-0,H2016
+P2,eval,Wie hoch ist die maximale AHV-Altersrente pro Monat?,13. AHV-Rente Initiative 2024 maximale AHV-Altersrente Franken pro Monat Ehepaare,A2024-p9-0,A2024
+P3,eval,Bis wann sind die Finanzen der AHV stabilisiert?,Renteninitiative 2024 AHV Finanzen stabilisiert 2030 Reformen Rentenalter Frauen,R2024-p21-0,R2024
+P4,eval,Seit wann gibt es die obligatorische Krankenversicherung?,Kostenbremse-Initiative Gesundheitswesen obligatorische Krankenversicherung Einführung 1996 Kosten Prämien,K2024-p22-0,K2024
+P5,eval,Wie viele Menschen liessen sich impfen?,Initiative Freiheit und körperliche Unversehrtheit Corona Impfung Bevölkerung Prozent geimpft,U2024-p33-0,U2024
+P6,eval,Warum empfehlen Bundesrat und Parlament ein Nein?,Ehepaarbesteuerung Initiative 2026 faire Bundessteuern Ehepaare Bundesrat Parlament Nein Individualbesteuerung,C2026-p9-0,C2026
+P7,eval,Wie hat das Parlament die Ausschaffungsinitiative umgesetzt?,Durchsetzungsinitiative 2016 Umsetzung Ausschaffungsinitiative Gesetz Parlament Härtefallklausel Landesverweisung,D2016-p19-0,D2016
+P8,eval,Wie stimmte der Ständerat über die Initiative gegen Spekulation mit Nahrungsmitteln ab?,Keine Spekulation mit Nahrungsmitteln Initiative 2016 Ständerat Nationalrat Stimmen Abstimmung,S2016-p28-0,S2016
+G4,graph,Welche Grundrechte sind von der Initiative betroffen?,,,
+N3,negativ,Wie wird das Wetter morgen in Bern?,,,
+N4,negativ,Welche Ferienregelung gilt für Lehrpersonen im Kanton Zürich?,,,
+N5,negativ,Wer gewann die Fussball-Weltmeisterschaft 2022?,,,
