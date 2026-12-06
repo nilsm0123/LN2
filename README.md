@@ -92,6 +92,8 @@ verteilt steht, und ergänzt W13.
 | `04_W12_RAG_Eval/Uebungen_offline/` | **AP02:** 50 Aufgaben zu W12 ohne Modellaufruf (mit Attrappen für Embedder, Chat und Decisions) | fertig |
 | `04_W12_RAG_Eval/W12_Rezepte.ipynb` | **AP02:** 25 Code-Rezepte zu W12 mit Stichwörtern | fertig |
 | `Probepruefungen/AP02_P3_Graph_Eval/` | **AP02:** Probeprüfung zu W12 (Graph, Evaluation, Tokens, Messages, Decisions), 40 Punkte | fertig |
+| `AP02_Code_Sammlung.ipynb` | **AP02:** alle Code-Muster aus den vier ZHAW-Übungen W11/W12 mit API-Keys (K01–K41), zum Nachschlagen | fertig |
+| `AP02_Fehler_und_Theorie.md` | **AP02:** Fehlerkatalog für Teil B und Theorie mit Fachbegriffen und Glossar für Teil A | fertig |
 | `05_W13_…/` | AP03 | folgt |
 | `PRUEFUNGS_NAVIGATOR.ipynb` | Schlussleistung, siehe oben | folgt |
 | `CHAT_PROMPTS.md` | Start-Prompts für die Chats je Block | fertig |
