@@ -7,3 +7,8 @@ MEP_*/
 
 # Übungsdateien aus W12 (FAISS-Index speichern/laden)
 faiss_uebung/
+
+# API-Keys: nie committen (Vorlage: .env.example)
+.env
+.env.*
+!.env.example
