@@ -1,7 +1,7 @@
 # Woche 11 · Language Models und Retrieval Augmented Generation (RAG)
 
 Vorlesung vom 23.11.2026 (Jasmin Heierli), zwei Teile: **Language Models — Fluent Answers, Fragile Facts** und
-**Retrieval Augmented Generation**. Die Theorie steht im Projektdokument «LN2 – Theorie 1: Woche 10 und 11».
+**Retrieval Augmented Generation**. Theorie und Fehlerkatalog: `PRUEFUNG_Nachschlagen/AP02_1_Theorie.md` und `AP02_2_Fehler_TypB.md`.
 
 ## Was hier liegt
 

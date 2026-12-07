@@ -1,4 +1,4 @@
-"""Baut 02_W10_LLM_Prompting/AP1_Rezepte.ipynb: Code-Rezepte zu AP1 (Large Language Models).
+"""Baut PRUEFUNG_Nachschlagen/AP01_3_Code_Rezepte.ipynb: Code-Rezepte zu AP1 (Large Language Models).
 
 Jedes Rezept ist unabhängig lauffähig (nur das Setup wird vorausgesetzt) und hat
 Stichwörter für die Suche mit Ctrl+F. Aufruf: python tools/build_ap1_rezepte.py
@@ -10,7 +10,7 @@ import nbformat
 from nbclient import NotebookClient
 from nbformat.v4 import new_code_cell, new_markdown_cell, new_notebook
 
-ORDNER = Path(__file__).resolve().parents[1] / "02_W10_LLM_Prompting"
+ORDNER = Path(__file__).resolve().parents[1] / "PRUEFUNG_Nachschlagen"
 KERNEL = os.environ.get("LN2_KERNEL", "python3")
 
 SETUP = '''
@@ -29,10 +29,10 @@ from sklearn.metrics import (
     f1_score,
 )
 
-# Datenordner bestimmen (HR-Daten der AlpenTech AG aus 00_LN1_Transfer).
-DATA = Path.cwd().parent / "00_LN1_Transfer" / "data"
+# Datenordner bestimmen (HR-Daten der AlpenTech AG).
+DATA = Path.cwd() / "data_AP01"
 if not DATA.exists():
-    DATA = Path.cwd() / "00_LN1_Transfer" / "data"
+    DATA = Path.cwd() / "PRUEFUNG_Nachschlagen" / "data_AP01"
 
 df = pd.read_csv(DATA / "kommentare.csv")              # wie reviews.csv
 df_runs = pd.read_csv(DATA / "llm_runs.csv")            # wie llm_runs.csv
@@ -549,5 +549,5 @@ NotebookClient(nb, timeout=300, kernel_name=KERNEL,
                resources={"metadata": {"path": str(ORDNER)}}).execute()
 nb.metadata["kernelspec"]["name"] = "python3"
 ORDNER.mkdir(exist_ok=True)
-nbformat.write(nb, ORDNER / "AP1_Rezepte.ipynb")
+nbformat.write(nb, ORDNER / "AP01_3_Code_Rezepte.ipynb")
 print(len(R), "Rezepte geschrieben")

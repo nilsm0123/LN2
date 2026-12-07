@@ -92,7 +92,7 @@ Stimmung einordnen: `positive`, `negative` oder `mixed` (deutlich positiv **und*
 werden das API-Modell `gpt-6-luna` und das lokale Modell `qwen3:1.7b`.
 
 **Alle Daten und Modellausgaben sind synthetisch (simuliert). Im Notebook wird kein Modell und keine API
-aufgerufen.** Dieser Datensatz ist neu erzeugt: Die Zahlen unterscheiden sich von denen in `00_LN1_Transfer`.
+aufgerufen.** Dieser Datensatz ist neu erzeugt: Die Zahlen unterscheiden sich von denen in `PRUEFUNG_Nachschlagen/data_AP01`.
 
 | Datei | DataFrame | Inhalt |
 |---|---|---|

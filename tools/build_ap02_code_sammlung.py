@@ -11,7 +11,7 @@ from pathlib import Path
 import nbformat
 from nbformat.v4 import new_code_cell, new_markdown_cell, new_notebook
 
-ZIEL = Path(__file__).resolve().parents[1] / "AP02_Code_Sammlung.ipynb"
+ZIEL = Path(__file__).resolve().parents[1] / "PRUEFUNG_Nachschlagen" / "AP02_3_Code_Sammlung.ipynb"
 K = []   # (gruppe, titel, stichwoerter, aufgabe, code, falle)
 
 
@@ -915,7 +915,7 @@ typische Aufgabe, Code, typische Falle.
 
 **Nachschlagewerk, nicht von oben nach unten ausführen.** Die API-Zellen brauchen Keys in einer `.env` und die
 Variablen der jeweiligen Originalübung. Zum **Ausführen ohne Keys**: `03_W11_LLM_RAG/W11_Rezepte.ipynb` (W01–W17)
-und `04_W12_RAG_Eval/W12_Rezepte.ipynb` (R01–R25). Fehler und Theorie: `AP02_Fehler_und_Theorie.md`.
+und `04_W12_RAG_Eval/W12_Rezepte.ipynb` (R01–R25). Fehler: `AP02_2_Fehler_TypB.md`, Theorie: `AP02_1_Theorie.md` (gleicher Ordner).
 
 **In der Prüfung wird kein Modell aufgerufen.** API-Code kommt dort vor allem in Teil B (Fehler finden) und als
 vorgegebener Code, den du lesen und ergänzen musst.
