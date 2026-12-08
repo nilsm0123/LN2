@@ -16,6 +16,23 @@ aufgerufen; die Modellausgaben liegen als Dateien vor.
 
 Die beiden Rezept-Notebooks laufen ohne API-Key und ohne Internet.
 
+**Rezepte oder Sammlung (AP02)?** `AP02_4_Code_Rezepte` = **ausführen und kopieren** (Teil C). `AP02_3_Code_Sammlung` =
+**lesen und vergleichen**: Original-Code der ZHAW-Übungen mit API-Aufrufen (vor allem Teil B).
+
+## Zuerst hier schauen: `Musterloesungen/`
+
+Die Prüfung fragt dieselben Themen mit anderen Werten. Darum zuerst die ähnlichste gelöste Aufgabe suchen, dann die Rezepte.
+**Werte, Spaltennamen und Begründung immer an die Prüfungsaufgabe anpassen.**
+
+| Ordner | Inhalt |
+|---|---|
+| `AP01_1_Offizielle_Probepruefung` | **offizielle Musterlösung «WohnWerk»** + Konzeptfragen mit Antworten |
+| `AP01_2_HR_Uebungspruefung` | eigene Übungsprüfung im gleichen Format |
+| `AP01_3_ZHAW_Uebungen_W10` | 7 Übungen, Antworten unter «Hints for self-check» |
+| `AP01_4_ZHAW_Uebungen_W13` | Beispiele und Tasks, Lösungen unter «Solution» |
+| `AP02_1_ZHAW_Uebungen_W11_W12` | 4 Übungen, alle TODOs gelöst und erklärt (eigene Lösungen) |
+| `AP02_2_…`, `AP02_3_Probepruefung_…` | eigene Probeprüfungen (zu AP02 gibt es keine offizielle) |
+
 ## Vorgehen pro Aufgabe (60 Minuten pro AP)
 
 1. **Aufgabe lesen**, ein Schlüsselwort markieren (z.B. «Kosten», «Konsistenz», «Normierung», «hit@k»).

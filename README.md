@@ -35,6 +35,7 @@ Im Notebook wird **kein Modell und keine API** aufgerufen. Generative KI ist ver
 | Datei | Wofür |
 |---|---|
 | `00_START_HIER.md` | welche Datei für welche Aufgabe, Einrichtung in VS Code |
+| `Musterloesungen/` | Kopien aller Musterlösungen (AP01 offiziell, HR, AP02 P1/P3) und gelösten ZHAW-Übungen W10–W13 |
 | `AP01_1_Theorie.md` | W10 (A–F) + W13 (G–K) als Fragen und Antworten, **24 wahrscheinliche Prüfungsfragen**, Stichwortverzeichnis |
 | `AP01_2_Fehler_TypB.md` | Symptom → Fehler, Fehlerkatalog W10, Denkfehler W13, Top-10 stille Fehler |
 | `AP01_3_Code_Rezepte.ipynb` | Code W10 (40 Rezepte) und W13 (18 Muster) in **einem** Notebook, läuft ohne Keys |

@@ -1,0 +1,13 @@
+{
+ "regeln": [
+  {
+   "wenn": "Gegenvorschlag",
+   "antwort": "Der indirekte Gegenvorschlag von Bundesrat und Parlament berücksichtigt nachvollziehbare Gründe für höhere Gesundheitskosten wie die Alterung der Bevölkerung [K2024-p7-0]."
+  },
+  {
+   "wenn": "Kostenbremse",
+   "antwort": "Für Bundesrat und Parlament ist die Kostenbremse zu starr: Nachvollziehbare Gründe für höhere Gesundheitskosten, etwa die Alterung der Bevölkerung, würden nicht berücksichtigt [K2024-p7-0]."
+  }
+ ],
+ "sonst": "Dazu steht nichts in den Quellen."
+}

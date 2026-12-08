@@ -1,0 +1,21 @@
+{
+ "dims": [
+  "team_phantom",
+  "team_iron",
+  "team_neon",
+  "team_vector",
+  "team_midnight",
+  "kommunikation",
+  "draft_map",
+  "coaching_review",
+  "training_scrim",
+  "economy",
+  "leadership",
+  "recovery",
+  "struktur",
+  "sprache"
+ ],
+ "chunk_size": 800,
+ "chunk_overlap": 150,
+ "refusal_sentence": "I don't know based on the provided context."
+}

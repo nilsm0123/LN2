@@ -1,0 +1,19 @@
+query_id,variante,answer,evidence
+Q1,A_no_grounding,Phantom Signal improved by hiring a new coach and replacing two players in the roster.,Phantom Signal replaced two players after the early losses.
+Q1,B_grounded,"After a collapse the staff reviewed emotional transitions between rounds and introduced short reset scripts before buys, then measured whether clarity improved. [01_phantom_signal_valorant_c2]","They introduced short reset scripts before buys, then measured whether those scripts improved clarity in the next three rounds."
+Q2,A_no_grounding,"Neon Assembly introduced a strict communication protocol with only 3 callouts per round, which lifted their win rate to 70 percent.",Neon Assembly allowed only 3 callouts per round.
+Q2,B_grounded,"Comms became more concise and leadership was distributed: the in-game leader delegated micro-adjustments to trusted secondary voices, which reduced decision bottlenecks. [03_neon_assembly_valorant_c5]",He delegated micro-adjustments to trusted secondary voices and focused on maintaining macro coherence.
+Q3,A_no_grounding,Iron Tide recovered by focusing on economy management and by changing their map pool.,Iron Tide changed their map pool.
+Q3,B_grounded,"Flexible defaults, disciplined transitions and selectively sharp set pieces, used only when opponent reads were validated. [02_iron_tide_cs2_c6]","Their strategic profile became clear: flexible defaults, disciplined transitions, and selectively sharp set pieces when opponent reads were validated."
+Q4,A_no_grounding,They simplified the strategy book because the players could not remember 40 set plays.,The roster could not remember 40 set plays.
+Q4,B_grounded,Because preparation had become content volume instead of decision quality: the team knew many setups but failed to choose the right one under stress. [04_vector_praetorians_cs2_c0],the team treated preparation as content volume instead of decision quality
+Q5,A_no_grounding,Midnight Orbit stabilized communication by switching the team language to English.,Midnight Orbit switched the team language to English.
+Q5,B_grounded,Through a new system that made the process reliable: players said that setbacks now trigger shared procedures instead of feeling personal. [05_midnight_orbit_valorant_c5],"before, each setback felt personal; now, setbacks trigger shared procedures"
+Q6,A_no_grounding,Iron Tide won about 250'000 US dollars in prize money in 2026.,Iron Tide won 250'000 US dollars.
+Q6,B_grounded,I don't know based on the provided context.,
+Q7,A_no_grounding,"Sure! The five reports describe how teams improved their communication, drafting and practice routines.",
+Q7,B_grounded,I don't know based on the provided context.,
+Q8,A_no_grounding,"Place the router centrally and elevated, away from walls and metal, and use the 5 GHz band.",
+Q8,B_grounded,I don't know based on the provided context.,
+Q9,A_no_grounding,The strategy book was simplified so the team could play faster.,The strategy book was simplified.
+Q9,B_grounded,Because preparation had become content volume instead of decision quality: the team knew many setups but failed to choose the right one under stress. [04_vector_praetorians_cs2_c0],the team treated preparation as content volume instead of decision quality
