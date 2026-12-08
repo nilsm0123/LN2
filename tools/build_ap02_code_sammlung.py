@@ -11,7 +11,7 @@ from pathlib import Path
 import nbformat
 from nbformat.v4 import new_code_cell, new_markdown_cell, new_notebook
 
-ZIEL = Path(__file__).resolve().parents[1] / "PRUEFUNG_Nachschlagen" / "AP02_3_Code_Sammlung.ipynb"
+ZIEL = Path(__file__).resolve().parent / "spick_teile" / "AP02_3_Code_Sammlung.ipynb"
 K = []   # (gruppe, titel, stichwoerter, aufgabe, code, falle)
 
 

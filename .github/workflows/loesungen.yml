@@ -26,7 +26,7 @@ jobs:
       - name: Lösungs-Notebooks ausführen (jeweils im eigenen Ordner)
         run: |
           fehler=""
-          for nb in $(find . -path ./_Archiv -prune -o \( -name "*_Loesungen.ipynb" -o -name "*_Musterloesung.ipynb" -o -name "*_Rezepte.ipynb" \) -print | sort); do
+          for nb in $(find . \( -path ./_Archiv -o -path ./tools \) -prune -o \( -name "AP0?_Alles.ipynb" -o -name "*_Loesungen.ipynb" -o -name "*_Musterloesung.ipynb" -o -name "*_Rezepte.ipynb" \) -print | sort); do
             echo "::group::$nb"
             ( cd "$(dirname "$nb")" && jupyter nbconvert --to notebook --execute \
                 --ExecutePreprocessor.timeout=300 \

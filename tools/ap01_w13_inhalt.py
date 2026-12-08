@@ -1,4 +1,4 @@
-"""Teil W13 (M01-M18) für PRUEFUNG_Nachschlagen/AP01_3_Code_Rezepte.ipynb.
+"""Teil W13 (M01-M18) für tools/spick_teile/AP01_3_Code_Rezepte.ipynb.
 
 Wird von build_ap1_rezepte.py importiert. lauf() = lauffähige Zelle ohne Key,
 code() = Code mit API, erscheint als Text zum Lesen.

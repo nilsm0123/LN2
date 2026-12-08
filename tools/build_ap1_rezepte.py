@@ -1,4 +1,4 @@
-"""Baut PRUEFUNG_Nachschlagen/AP01_3_Code_Rezepte.ipynb: Code-Rezepte zu AP1 (Large Language Models).
+"""Baut tools/spick_teile/AP01_3_Code_Rezepte.ipynb: Code-Rezepte zu AP1 (Large Language Models).
 
 Jedes Rezept ist unabhängig lauffähig (nur das Setup wird vorausgesetzt) und hat
 Stichwörter für die Suche mit Ctrl+F. Aufruf: python tools/build_ap1_rezepte.py
@@ -800,5 +800,5 @@ NotebookClient(nb, timeout=300, kernel_name=KERNEL,
                resources={"metadata": {"path": str(ORDNER)}}).execute()
 nb.metadata["kernelspec"]["name"] = "python3"
 ORDNER.mkdir(exist_ok=True)
-nbformat.write(nb, ORDNER / "AP01_3_Code_Rezepte.ipynb")
+nbformat.write(nb, Path(__file__).parent / "spick_teile" / "AP01_3_Code_Rezepte.ipynb")
 print(len(R), "Rezepte geschrieben")

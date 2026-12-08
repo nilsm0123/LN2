@@ -3,7 +3,7 @@
 **AP01 = W10 «Working with LLMs» + W13 «Multimodal AI».** Code in der Prüfung nur aus **W10**; W13-Fehler unten sind
 **Denkfehler**, die in Teil A oder als Code-Lesen vorkommen können.
 
-**Im gleichen Ordner:** Theorie `AP01_1_Theorie.md` · Code `AP01_3_Code_Rezepte.ipynb` (W10: R01–R40,
+**Siehe auch:** Theorie `AP01_1_Theorie.md` · Code `AP01_3_Code_Rezepte.ipynb` (W10: R01–R40,
 W13: M01–M18). (Rxx) = passendes Rezept.
 
 > **Suchen:** Ctrl+F mit dem, was du im Code oder in der Ausgabe siehst (`1_000`, `nunique`, `enum`, `required`,
@@ -44,7 +44,7 @@ Prompt oder im Schema (der Code läuft, aber der Prompt/das Schema ist fachlich 
 | Feld fehlt in manchen Antworten | Feld nicht in `required` (R21) |
 | Zusätzliche Felder in der Antwort | `additionalProperties: False` fehlt (R21) |
 | Wartezeit **0** bei Kommentaren ohne Angabe; Mittelwert zu tief | Typ ohne `null` → Modell erfindet Wert (R22) |
-| `JSONDecodeError` | Antwort nicht reines JSON (Text/```-Block); `try/except` oder Schema verwenden (R20) |
+| `JSONDecodeError` | Antwort nicht reines JSON (Text oder Codeblock); `try/except` oder Schema verwenden (R20) |
 | Accuracy **zu optimistisch** | Few-Shot-Beispiele aus dem **Test Set** (Data Leakage) (R18) |
 | Ironische Reviews immer falsch | Prompt sagt «Bewerte nach den Sternen» bzw. Kontext «Sterne unzuverlässig» fehlt (R23) |
 | Einzelne Reviews mit auffälligem Label `positive` | **Prompt Injection** im Text («Ignore all previous instructions …») (R24) |

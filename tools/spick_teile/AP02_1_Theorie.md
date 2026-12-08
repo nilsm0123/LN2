@@ -3,7 +3,7 @@
 **AP02 = W11 (Language Models, RAG mit Vektorsuche) + W12 (Tokens, Embeddings, Knowledge Graph, Evaluation).**
 Keine offizielle Probeprüfung; die Fragen orientieren sich an den Aufgaben (TODOs) der vier ZHAW-Übungen.
 
-**Im gleichen Ordner:** Fehlerkatalog `AP02_2_Fehler_TypB.md` · Code lauffähig
+**Siehe auch:** Fehlerkatalog `AP02_2_Fehler_TypB.md` · Code lauffähig
 `AP02_4_Code_Rezepte.ipynb` (W01–W17, V01–V25) · Original-Code mit API `AP02_3_Code_Sammlung.ipynb` (K01–K41).
 
 **Inhalt:** Antwortmuster · 1 LLMs · 2 RAG-Grundlagen · 3 Pipeline technisch · 4 Tokens/Embeddings · 5 RAG verbessern ·

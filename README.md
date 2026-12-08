@@ -6,8 +6,8 @@ Material für den **Leistungsnachweis 2** im Modul Data Science (MSc Wirtschafts
 **Zwei Arbeitspakete** im Format des LN1: Teil A Konzeptfragen, Teil B Fehleranalyse, Teil C Code ergänzen.
 Im Notebook wird **kein Modell und keine API** aufgerufen. Generative KI ist verboten, eigene Unterlagen sind erlaubt.
 
-> **Für die Prüfung:** Ordner [`PRUEFUNG_Nachschlagen/`](PRUEFUNG_Nachschlagen/00_START_HIER.md) – pro AP Theorie,
-> Fehlerkatalog und Code. Einstieg: `00_START_HIER.md`.
+> **Für die Prüfung:** Ordner [`PRUEFUNG_Nachschlagen/`](PRUEFUNG_Nachschlagen/) – pro AP ein Notebook und ein md
+> mit demselben, vollständigen Inhalt.
 
 ## Die zwei Arbeitspakete
 
@@ -34,15 +34,12 @@ Im Notebook wird **kein Modell und keine API** aufgerufen. Generative KI ist ver
 
 | Datei | Wofür |
 |---|---|
-| `00_START_HIER.md` | welche Datei für welche Aufgabe, Einrichtung in VS Code |
-| `Musterloesungen/` | Kopien aller Musterlösungen (AP01 offiziell, HR, AP02 P1/P3) und gelösten ZHAW-Übungen W10–W13 |
-| `AP01_1_Theorie.md` | W10 (A–F) + W13 (G–K) als Fragen und Antworten, **24 wahrscheinliche Prüfungsfragen**, Stichwortverzeichnis |
-| `AP01_2_Fehler_TypB.md` | Symptom → Fehler, Fehlerkatalog W10, Denkfehler W13, Top-10 stille Fehler |
-| `AP01_3_Code_Rezepte.ipynb` | Code W10 (40 Rezepte) und W13 (18 Muster) in **einem** Notebook, läuft ohne Keys |
-| `AP02_1_Theorie.md` | W11 + W12 mit Fachbegriffen, Glossar, **22 wahrscheinliche Prüfungsfragen** |
-| `AP02_2_Fehler_TypB.md` | Symptom → Fehler, Fehlerkatalog nach Pipeline-Schritt, Top-10 stille Fehler |
-| `AP02_3_Code_Sammlung.ipynb` | 41 Code-Muster aus den vier ZHAW-Übungen (mit API-Keys, nur lesen) |
-| `AP02_4_Code_Rezepte.ipynb` | 42 Rezepte W11 + W12, laufen ohne Keys (Daten in `data_AP02/`) |
+| `AP01_Alles.ipynb` / `AP01_Alles.md` | alles zu W10 + W13: Musterlösungen, Theorie, Fehlerkatalog, Code, ZHAW-Übungen |
+| `AP02_Alles.ipynb` / `AP02_Alles.md` | alles zu W11 + W12, gleicher Aufbau |
+| `data_AP01/`, `data_AP02/` | Daten für die Notebooks (nicht öffnen, nicht löschen) |
+
+Notebook und md haben denselben Inhalt. Beide werden aus `tools/spick_teile/` und den Musterlösungen **erzeugt**:
+Änderungen dort machen, dann `python tools/build_spickset.py`.
 
 ## Was zuerst öffnen, was später
 
@@ -55,7 +52,7 @@ Das ist die offizielle Übungsprüfung und damit die beste Standortbestimmung.
 **Codespaces:** Code → Codespaces → Create codespace on main; Notebook aus seinem eigenen Ordner starten.
 Bei `ModuleNotFoundError`: im Terminal `pip install -r requirements.txt` (im Ordner `/workspaces/LN2`), dann Kernel neu starten.
 
-**Lokal (für die Prüfung):** siehe `PRUEFUNG_Nachschlagen/00_START_HIER.md`.
+**Lokal (für die Prüfung):** siehe Anfang von `PRUEFUNG_Nachschlagen/AP01_Alles.md`.
 
 Die ZHAW-Originalübungen brauchen API-Keys in einer `.env` (Vorlage `.env.example`, wird nie committet).
 
@@ -63,19 +60,22 @@ Die ZHAW-Originalübungen brauchen API-Keys in einer `.env` (Vorlage `.env.examp
 
 ```bash
 # AP01
-python tools/build_ap1_rezepte.py              # -> PRUEFUNG_Nachschlagen/AP01_3_Code_Rezepte.ipynb
+python tools/build_ap1_rezepte.py              # -> tools/spick_teile/AP01_3_Code_Rezepte.ipynb
 LN2_SEED=1412 LN2_OUT=02_W10_LLM_Prompting/Uebungspruefung_HR python tools/generate_ln1_transfer_data.py
 python tools/build_ap1_uebungspruefung_hr.py
 
 # AP02
-python tools/build_ap02_code_sammlung.py       # -> PRUEFUNG_Nachschlagen/AP02_3_Code_Sammlung.ipynb
+python tools/build_ap02_code_sammlung.py       # -> tools/spick_teile/AP02_3_Code_Sammlung.ipynb
 python tools/generate_w11_data.py && python tools/build_w11_uebungen.py && python tools/build_w11_rezepte.py
 python tools/build_w11_originale_loesungen.py
 python tools/generate_ap02_esports_data.py && python tools/build_ap02_esports.py
 python tools/build_w12_originale_loesungen.py
 python tools/generate_w12_data.py && python tools/build_w12_uebungen.py && python tools/build_w12_rezepte.py
-python tools/build_ap02_rezepte.py             # -> PRUEFUNG_Nachschlagen/AP02_4_Code_Rezepte.ipynb
+python tools/build_ap02_rezepte.py             # -> tools/spick_teile/AP02_4_Code_Rezepte.ipynb
 python tools/generate_ap02_p3_data.py && python tools/build_ap02_p3.py
+
+# am Schluss: pro AP ein Notebook und ein md
+python tools/build_spickset.py
 ```
 
 Bei jedem Push führt GitHub Actions alle Lösungs- und Rezept-Notebooks aus (`_Archiv/` ausgenommen). Die Lösungen zu

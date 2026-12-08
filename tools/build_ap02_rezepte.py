@@ -1,4 +1,4 @@
-"""Baut PRUEFUNG_Nachschlagen/AP02_4_Code_Rezepte.ipynb: W11- und W12-Rezepte, lauffähig ohne Keys.
+"""Baut tools/spick_teile/AP02_4_Code_Rezepte.ipynb: W11- und W12-Rezepte, lauffähig ohne Keys.
 
 Quelle sind die fertigen Notebooks W11_Rezepte (W01-W17) und W12_Rezepte (R01-R25, hier V01-V25,
 damit sich die Nummern nicht mit AP01 überschneiden). Daten und Attrappen werden nach data_AP02/ kopiert.
@@ -82,5 +82,5 @@ nb = new_notebook(cells=zellen)
 nb.metadata["kernelspec"] = {"display_name": "Python 3", "language": "python", "name": KERNEL}
 NotebookClient(nb, timeout=300, kernel_name=KERNEL, resources={"metadata": {"path": str(ORDNER)}}).execute()
 nb.metadata["kernelspec"]["name"] = "python3"
-nbformat.write(nb, ORDNER / "AP02_4_Code_Rezepte.ipynb")
+nbformat.write(nb, Path(__file__).parent / "spick_teile" / "AP02_4_Code_Rezepte.ipynb")
 print(len(u11) + len(u12), "Rezepte geschrieben")
