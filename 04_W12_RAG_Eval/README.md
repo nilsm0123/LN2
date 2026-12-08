@@ -57,7 +57,7 @@ Rezept R12, wie man denselben Filter mit pandas baut.
 
 ## Reihenfolge
 
-1. Slides W12 Teil 1 und 2, dazu `PRUEFUNG_Nachschlagen/AP02_1_Theorie.md`.
+1. Slides W12 Teil 1 und 2, dazu `PRUEFUNG_Nachschlagen/AP02_Theorie.md`.
 2. Die beiden Originale lesen, dann ihre Lösungen.
 3. `Uebungen_offline/W12_Uebungen.ipynb`, Kernprogramm ★ (ca. 3 Stunden).
 4. Probeprüfung P3 unter Prüfungsbedingungen (60 Minuten, mit Rezepten, ohne Musterlösung).

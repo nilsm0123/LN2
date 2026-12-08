@@ -6,8 +6,8 @@ Material für den **Leistungsnachweis 2** im Modul Data Science (MSc Wirtschafts
 **Zwei Arbeitspakete** im Format des LN1: Teil A Konzeptfragen, Teil B Fehleranalyse, Teil C Code ergänzen.
 Im Notebook wird **kein Modell und keine API** aufgerufen. Generative KI ist verboten, eigene Unterlagen sind erlaubt.
 
-> **Für die Prüfung:** Ordner [`PRUEFUNG_Nachschlagen/`](PRUEFUNG_Nachschlagen/) – pro AP ein Notebook und ein md
-> mit demselben, vollständigen Inhalt.
+> **Für die Prüfung:** Ordner [`PRUEFUNG_Nachschlagen/`](PRUEFUNG_Nachschlagen/) – pro AP ein md (Theorie)
+> und ein Notebook (Code).
 
 ## Die zwei Arbeitspakete
 
@@ -34,11 +34,11 @@ Im Notebook wird **kein Modell und keine API** aufgerufen. Generative KI ist ver
 
 | Datei | Wofür |
 |---|---|
-| `AP01_Alles.ipynb` / `AP01_Alles.md` | alles zu W10 + W13: Musterlösungen, Theorie, Fehlerkatalog, Code, ZHAW-Übungen |
-| `AP02_Alles.ipynb` / `AP02_Alles.md` | alles zu W11 + W12, gleicher Aufbau |
+| `AP01_Theorie.md`, `AP02_Theorie.md` | Theorie und gelöste Textfragen (Teil A) |
+| `AP01_Code.ipynb`, `AP02_Code.ipynb` | Code-Aufgaben mit Lösung, Fehlerkatalog, Code-Rezepte (Teile B und C) |
 | `data_AP01/`, `data_AP02/` | Daten für die Notebooks (nicht öffnen, nicht löschen) |
 
-Notebook und md haben denselben Inhalt. Beide werden aus `tools/spick_teile/` und den Musterlösungen **erzeugt**:
+Jeder Inhalt steht nur an einem Ort. Beide werden aus `tools/spick_teile/` und den Musterlösungen **erzeugt**:
 Änderungen dort machen, dann `python tools/build_spickset.py`.
 
 ## Was zuerst öffnen, was später
@@ -52,7 +52,7 @@ Das ist die offizielle Übungsprüfung und damit die beste Standortbestimmung.
 **Codespaces:** Code → Codespaces → Create codespace on main; Notebook aus seinem eigenen Ordner starten.
 Bei `ModuleNotFoundError`: im Terminal `pip install -r requirements.txt` (im Ordner `/workspaces/LN2`), dann Kernel neu starten.
 
-**Lokal (für die Prüfung):** siehe Anfang von `PRUEFUNG_Nachschlagen/AP01_Alles.md`.
+**Lokal (für die Prüfung):** siehe Anfang von `PRUEFUNG_Nachschlagen/AP01_Code.ipynb`.
 
 Die ZHAW-Originalübungen brauchen API-Keys in einer `.env` (Vorlage `.env.example`, wird nie committet).
 
