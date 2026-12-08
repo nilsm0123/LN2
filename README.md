@@ -37,11 +37,11 @@ Im Notebook wird **kein Modell und keine API** aufgerufen. Generative KI ist ver
 | `00_START_HIER.md` | welche Datei für welche Aufgabe, Einrichtung in VS Code |
 | `AP01_1_Theorie.md` | W10 (A–F) + W13 (G–K) als Fragen und Antworten, **24 wahrscheinliche Prüfungsfragen**, Stichwortverzeichnis |
 | `AP01_2_Fehler_TypB.md` | Symptom → Fehler, Fehlerkatalog W10, Denkfehler W13, Top-10 stille Fehler |
-| `AP01_3_Code_Rezepte.ipynb` | 28 lauffähige Rezepte W10 (Daten in `data_AP01/`) |
-| `AP01_3b_Code_W13.ipynb` | 18 Code-Muster W13 (nur zum Verstehen; Rechen-Zellen offline lauffähig) |
+| `AP01_3_Code_Rezepte.ipynb` | Code W10 (40 Rezepte) und W13 (18 Muster) in **einem** Notebook, läuft ohne Keys |
 | `AP02_1_Theorie.md` | W11 + W12 mit Fachbegriffen, Glossar, **22 wahrscheinliche Prüfungsfragen** |
 | `AP02_2_Fehler_TypB.md` | Symptom → Fehler, Fehlerkatalog nach Pipeline-Schritt, Top-10 stille Fehler |
 | `AP02_3_Code_Sammlung.ipynb` | 41 Code-Muster aus den vier ZHAW-Übungen (mit API-Keys, nur lesen) |
+| `AP02_4_Code_Rezepte.ipynb` | 42 Rezepte W11 + W12, laufen ohne Keys (Daten in `data_AP02/`) |
 
 ## Was zuerst öffnen, was später
 
@@ -63,7 +63,6 @@ Die ZHAW-Originalübungen brauchen API-Keys in einer `.env` (Vorlage `.env.examp
 ```bash
 # AP01
 python tools/build_ap1_rezepte.py              # -> PRUEFUNG_Nachschlagen/AP01_3_Code_Rezepte.ipynb
-python tools/build_ap01_w13_code.py            # -> PRUEFUNG_Nachschlagen/AP01_3b_Code_W13.ipynb
 LN2_SEED=1412 LN2_OUT=02_W10_LLM_Prompting/Uebungspruefung_HR python tools/generate_ln1_transfer_data.py
 python tools/build_ap1_uebungspruefung_hr.py
 
@@ -74,6 +73,7 @@ python tools/build_w11_originale_loesungen.py
 python tools/generate_ap02_esports_data.py && python tools/build_ap02_esports.py
 python tools/build_w12_originale_loesungen.py
 python tools/generate_w12_data.py && python tools/build_w12_uebungen.py && python tools/build_w12_rezepte.py
+python tools/build_ap02_rezepte.py             # -> PRUEFUNG_Nachschlagen/AP02_4_Code_Rezepte.ipynb
 python tools/generate_ap02_p3_data.py && python tools/build_ap02_p3.py
 ```
 

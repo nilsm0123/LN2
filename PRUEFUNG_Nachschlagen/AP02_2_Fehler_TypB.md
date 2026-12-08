@@ -5,7 +5,7 @@ Grundlage: die ZHAW-Übungen `LLM-Intro`, `RAG-with-vector`, `RAG-and-embeddings
 eigenen Probeprüfungen P1 (Esports) und P3 (Graph & Eval).
 
 **Im gleichen Ordner:** Theorie `AP02_1_Theorie.md` · alle Code-Muster `AP02_3_Code_Sammlung.ipynb` (K01–K41).
-Ausführbar ohne Keys: `03_W11_LLM_RAG/W11_Rezepte.ipynb`, `04_W12_RAG_Eval/W12_Rezepte.ipynb`.
+Ausführbar ohne Keys: `AP02_4_Code_Rezepte.ipynb` (W01–W17, V01–V25).
 
 > **Suchen:** Ctrl+F mit dem, was du in der **Ausgabe** siehst (z.B. `über 1`, `-1`, `predecessors`, `user`), oder mit
 > dem Funktionsnamen aus dem Code (`normalize`, `search`, `argsort`, `format`).

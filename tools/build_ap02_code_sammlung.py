@@ -914,8 +914,8 @@ zellen = [new_markdown_cell("""# AP02 · Code-Sammlung W11 + W12 (ZHAW-Übungen,
 typische Aufgabe, Code, typische Falle.
 
 **Nachschlagewerk, nicht von oben nach unten ausführen.** Die API-Zellen brauchen Keys in einer `.env` und die
-Variablen der jeweiligen Originalübung. Zum **Ausführen ohne Keys**: `03_W11_LLM_RAG/W11_Rezepte.ipynb` (W01–W17)
-und `04_W12_RAG_Eval/W12_Rezepte.ipynb` (R01–R25). Fehler: `AP02_2_Fehler_TypB.md`, Theorie: `AP02_1_Theorie.md` (gleicher Ordner).
+Variablen der jeweiligen Originalübung. Zum **Ausführen ohne Keys**: `AP02_4_Code_Rezepte.ipynb` (W01–W17,
+V01–V25). Fehler: `AP02_2_Fehler_TypB.md`, Theorie: `AP02_1_Theorie.md` (gleicher Ordner).
 
 **In der Prüfung wird kein Modell aufgerufen.** API-Code kommt dort vor allem in Teil B (Fehler finden) und als
 vorgegebener Code, den du lesen und ergänzen musst.

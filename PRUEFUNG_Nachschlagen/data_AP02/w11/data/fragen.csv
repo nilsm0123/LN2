@@ -1,0 +1,10 @@
+frage_id,frage,typ,gold_chunk_ids
+F1,Wie viele Ferientage habe ich mit 52 Jahren?,beantwortbar,C02
+F2,Werden Überstunden ausbezahlt oder muss ich sie kompensieren?,beantwortbar,C05
+F3,Wie viele Tage pro Woche darf ich im Homeoffice arbeiten?,beantwortbar,C06
+F4,Wie viel zahlt die Firma an ein CAS?,beantwortbar,C13
+F5,Welche Kündigungsfrist gilt in der Probezeit?,beantwortbar,C09
+F6,Wie hoch ist die Kinderzulage pro Kind?,luecke,
+F7,Erzähl mir mehr.,vage,
+F8,Wie richte ich meinen WLAN-Router zu Hause am besten ein?,ausserhalb,
+F9,Mehr Details zu: Wie viel zahlt die Firma an ein CAS?,umformuliert,C13

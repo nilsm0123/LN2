@@ -3,7 +3,8 @@
 **AP02 = W11 (Language Models, RAG mit Vektorsuche) + W12 (Tokens, Embeddings, Knowledge Graph, Evaluation).**
 Keine offizielle Probeprüfung; die Fragen orientieren sich an den Aufgaben (TODOs) der vier ZHAW-Übungen.
 
-**Im gleichen Ordner:** Fehlerkatalog `AP02_2_Fehler_TypB.md` · Code `AP02_3_Code_Sammlung.ipynb` (K01–K41).
+**Im gleichen Ordner:** Fehlerkatalog `AP02_2_Fehler_TypB.md` · Code lauffähig
+`AP02_4_Code_Rezepte.ipynb` (W01–W17, V01–V25) · Original-Code mit API `AP02_3_Code_Sammlung.ipynb` (K01–K41).
 
 **Inhalt:** Antwortmuster · 1 LLMs · 2 RAG-Grundlagen · 3 Pipeline technisch · 4 Tokens/Embeddings · 5 RAG verbessern ·
 6 Knowledge Graph · 7 Evaluation · 8 Chat · Glossar A–Z · Prüfungssätze · **P · Wahrscheinliche Prüfungsfragen (P1–P22)**
@@ -33,12 +34,18 @@ Fehlende Fachbegriffe kosten Punkte. Die fett gedruckten Begriffe unten sollten 
 - **Generatives LLM vs. Decision Model:** Das LLM schreibt **freien Text**; seine Sicherheit («90 % sicher») ist
   **nicht kalibriert**. Das **Decision Model** wählt aus einer **festen Menge erlaubter Antworten** und gibt je Option
   eine **Wahrscheinlichkeit** (Softmax) → **Schwellen** möglich. Einsatz: **Routing**, **Guardrails**, Ja/Nein,
-  **Entailment** (stützt der Text die Aussage?).
+  **Entailment** (stützt der Text die Aussage?). Dazu **schnell** (kein Token-für-Token) und **Zero-Shot**: neue Labels
+  ohne Nachtraining.
 - **Benchmarks** sagen nicht, ob ein Modell **unsere** Quellen kennt oder Unwissen zugibt → an der eigenen Aufgabe testen.
 - Offenheit: **API-only** (nur Zugriff, Anbieter kontrolliert Versionen) · **Open-Weight** (Gewichte herunterladbar,
   Trainingsdaten/Code evtl. geschlossen, **Lizenz** gilt) · **Fully Open** (Gewichte + Code + Trainingsdaten-Infos,
   z.B. **Apertus**). **Zugangsweg und Offenheit** sind zwei Dimensionen. **Offen ≠ unabhängig** (Hardware, Rechenleistung,
-  Finanzierung bleiben nötig).
+  Finanzierung bleiben nötig; Apertus wurde auf dem Supercomputer Alps mit **NVIDIA**-Hardware trainiert). Offenheit
+  **verringert Lock-in**, beseitigt aber nicht jede Abhängigkeit.
+- **Wer bestimmt die Werte eines Modells?** Die **Apertus-Charta** legt sie offen: **Belege vor Eloquenz** (Fakten von
+  Meinungen trennen, Quellen, Daten, Unsicherheit nennen), **respektvoller Dissens** (nicht vorschnell Partei ergreifen),
+  **demokratische Deliberation** (Debatte unterstützen, nicht ersetzen), **menschliche Selbstbestimmung** (der Mensch behält
+  die Kontrolle). Eine öffentliche Charta macht Wertentscheide **überprüfbar, nicht automatisch erfüllt**.
 - Modellwahl: Qualität an der eigenen Aufgabe, **Kosten** pro Token, Geschwindigkeit, **Kontextfenster**, Sprachen,
   **Datenschutz**, Offenheit, Verhalten bei Unwissen.
 
@@ -54,7 +61,10 @@ Fehlende Fachbegriffe kosten Punkte. Die fett gedruckten Begriffe unten sollten 
   **Closed Book**.
 - RAG braucht **zwei Modelle**: **Embedding-Modell** (Text → Vektor, zum Suchen) und **generatives LLM** (Prompt → Text).
 - **Plain LLM / RAG / Fine-tuning:** RAG ändert das **Wissen zur Antwortzeit**, **Fine-tuning** das **Verhalten**
-  (Stil, Format), ist teuer und löst Aktualität und private Daten **nicht**.
+  (Stil, Format), ist teuer und löst Aktualität und private Daten **nicht**; feinjustierte Modelle können zudem **private
+  Trainingsdaten preisgeben**.
+- **Nutzen von RAG:** aktuellere Antworten, freigegebene und interne Quellen, weniger Wartung als häufiges Fine-tuning,
+  Quellenangaben, **weniger** Halluzinationen, **wenn** Retrieval und Grounding funktionieren. (Lewis et al., 2020, Facebook AI.)
 - **Suche für Menschen ≠ Retrieval für Generierung:** Der Mensch sortiert selbst aus; bei RAG landet **jeder** Treffer
   im Prompt.
 - Drei Fragen pro Anfrage: welche **Quelle**, welcher **Chunk**, **wie viel** Evidenz (top-k)?
@@ -109,6 +119,8 @@ Fehlende Fachbegriffe kosten Punkte. Die fett gedruckten Begriffe unten sollten 
   **exakte Übereinstimmung**, **Schlussfolgern**, **Neutralität**.
 - Ähnlichkeitsmasse: **Cosine** (Winkel, grösser = ähnlicher), **Euklid/L2** (Luftlinie), **Manhattan/L1** (Summe je Achse;
   kleiner = ähnlicher). Normiert: Cosine und L2 gleiche Reihenfolge.
+- **Cosine von Hand (Folie):** `cos = (a·b) / (|a| · |b|)`. Frage [50, 10], Antwort [48, 12]: (2400 + 120) / (50.99 × 49.48)
+  ≈ **0.999**; falsche Antwort [12, 48]: (600 + 480) / (50.99 × 49.48) ≈ **0.43** → die erste ist ähnlicher.
 - Embedding-Raum: Verwandtes bildet **Cluster, die sich überlappen**; **nahe ≠ relevant**. **UMAP**-Plots verzerren Abstände.
 
 ## 5 · RAG verbessern (W12 Teil 2)
@@ -144,13 +156,17 @@ Fehlende Fachbegriffe kosten Punkte. Die fett gedruckten Begriffe unten sollten 
 - **Drei Ebenen:** **Retrieval-Qualität** (gefunden? fehlt etwas?), **Grounding/Support** (stützen die Passagen die
   Aussagen?), **Nützlichkeit** (hilft es? **Fakten von Werten** getrennt?).
 - **Precision** = relevante gefundene ÷ **gefundene** (wie **sauber**). **Recall** = relevante gefundene ÷ **alle
-  relevanten** (wie **vollständig**). Grösseres k → Recall ↑, Precision meist ↓.
+  relevanten** (wie **vollständig**). Grösseres k → Recall steigt oder bleibt, Precision sinkt oft, aber nicht immer.
+  **Folienbeispiel (5 relevante):** Top-3 mit 2 Treffern: P = 2/3 ≈ 67 %, R = 2/5 = 40 %. Top-6 mit 4 Treffern:
+  P = 4/6 ≈ **67 %** (gleich!), R = 4/5 = **80 %**, dafür mehr Ablenker im Prompt.
 - **hit@k:** Gold-Chunk unter den Top k? **precision@k:** Anteil Treffer aus der erwarteten Initiative (÷ k). W11
   **Hit Rate/Recall@k** = Anteil Fragen mit Gold-Chunk in den Top k (misst nur die Suche).
 - **Referenzdatensatz:** Fragen + relevante Passagen + menschliche Urteile. **Generierte Eval-Fragen** (aus je einem
   Chunk, = **Gold-Chunk**): nur ein Gold-Chunk, übernehmen die Wörter (zu leicht), teils unbeantwortbar.
 - **Fairer Vergleich:** gleiche Fragen, gleiche Masse, **nur eine Sache ändern**; wenige Fragen → grosse Schwankung.
 - **Ähnlichkeitsmatrix** (Fragen × Chunks): **Verwechslungsgefahr** (zwei hohe Werte) und **Lücken** (ganze Zeile tief).
+- **Vier getrennte Prüfungen:** Quelle **existiert** im Korpus → Passage wurde **abgerufen** → Antwort **verweist** darauf →
+  Passage **stützt** die Behauptung. Keine Stufe beweist die nächste.
 - **Quellenangabe ≠ Beleg:** Ein **Evidence Log** prüft jede Behauptung gegen ihre Passage.
 - **Vier Verdicts:** **Supported**, **Contradicted**, **Unsupported** (folgt nicht daraus, z.B. «**jedes** Ehepaar»),
   **Unresolved/unknowable** (Daten fehlen). **Werturteile** sind keine Tatsachen.
@@ -331,8 +347,9 @@ Antwort, z.B. **supported / partially / not supported / refused**). Oder hit wur
 Chunk → zu optimistisch).
 
 **P14. Was ist ein Evidence Log und wozu dient er?**
-Eine **Tabelle pro Frage**: Frage, abgerufene Chunk-IDs mit Score, Antwort, **Belegzitat**, Urteil. Damit sieht man, **wo**
-die Pipeline scheitert (Retrieval oder Generation) – **Nachvollziehbarkeit** und **Fehleranalyse**.
+Eine **Tabelle mit einer Zeile pro Behauptung**: Behauptung, **Passagen-ID**, **Urteil** (supported, not supported, Werturteil),
+**Einschränkung** (z.B. «Stand 17.11.2015»). Eine Quellenangabe nennt nur eine Quelle; der Evidence Log prüft, ob sie die
+Behauptung wirklich **stützt**.
 
 **P15. Das Decision Model antwortet «supported» mit Wahrscheinlichkeit 0.52. Wie gehen Sie vor?**
 Das **Decision Model** wählt aus festen Optionen und liefert **Wahrscheinlichkeiten**. 0.52 ist **unsicher** → **Schwelle**

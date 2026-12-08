@@ -1,13 +1,10 @@
-"""Baut PRUEFUNG_Nachschlagen/AP01_3b_Code_W13.ipynb: Code-Muster aus der W13-Übung (multimodal_extraction_generation).
+"""Teil W13 (M01-M18) für PRUEFUNG_Nachschlagen/AP01_3_Code_Rezepte.ipynb.
 
-Nur zum Nachschlagen: W13 ist in AP01 nur Theorie. Zellen mit API-Aufrufen werden nicht ausgeführt;
-die Rechen-Zellen (OFFLINE) laufen ohne Keys.
+Wird von build_ap1_rezepte.py importiert. lauf() = lauffähige Zelle ohne Key,
+code() = Code mit API, erscheint als Text zum Lesen.
 """
-from pathlib import Path
-
 import nbformat as nbf
 
-ZIEL = Path(__file__).resolve().parents[1] / "PRUEFUNG_Nachschlagen" / "AP01_3b_Code_W13.ipynb"
 Z = []
 
 
@@ -15,56 +12,34 @@ def md(t):
     Z.append(nbf.v4.new_markdown_cell(t.strip()))
 
 
-def code(t):
+def lauf(t):
     Z.append(nbf.v4.new_code_cell(t.strip()))
 
 
-md("""
-# AP01 · Code-Muster Woche 13 (Multimodal) – nur zum Nachschlagen
+def code(t):
+    md("*Nur lesen (API):*\n\n```python\n" + t.strip() + "\n```")
 
-**W13 ist in AP01 nur Theorie.** Dieser Code stammt aus der ZHAW-Übung `multimodal_extraction_generation`
-(Beispiele und Lösungen der Tasks) und hilft, **Fragen über Code zu verstehen** (z.B. «Warum `inclusive="left"`?»).
 
-- Zellen mit **API** (`ask`, `describe`, `transcribe`, `create_pictures`) brauchen `helper.py` und einen Key → **nicht ausführen**.
-- Zellen mit **OFFLINE** im Titel rechnen ohne Key (Kosten, Patches, CER, F1, Ereignisse) → ausführbar.
-- Theorie dazu: `AP01_1_Theorie.md` (Kapitel G–K), Denkfehler: `AP01_2_Fehler_TypB.md` (Abschnitt W13).
-
-| Nr. | Muster | Stichwörter |
-|---|---|---|
-| M01 | Ein Bild an das VLM schicken | input_text, image_to_input, responses.create, content |
-| M02 | Kosten eines Aufrufs (OFFLINE) | usage, input_tokens, output_tokens, pro Million |
-| M03 | Bild-Tokens aus Patches (OFFLINE) | Patches, 32 px, 16 px, ViT, detail low |
-| M04 | Festes Antwortformat (Pydantic) | BaseModel, Literal, list[str], None, null, unreadable |
-| M05 | Viele Bilder → Tabelle | Schleife, row["file"], DataFrame, JSONL |
-| M06 | Bewerten gegen Handlabels | merge, suffixes, _pred, _ref, accuracy_score |
-| M07 | CER für Text (OFFLINE) | jiwer, Character Error Rate, Levenshtein, fillna |
-| M08 | F1 für Listen (OFFLINE) | Precision, Recall, Objekte, Set |
-| M09 | Video: Frames und Beschreibung | video_info, extract_frames, fps, t |
-| M10 | Video: Transkript und Zusammenführen | Whisper, Segmente, between, inclusive="left" |
-| M11 | Änderungen erkennen (OFFLINE) | shift, Wechsel, changed |
-| M12 | Frames → Ereignisse, Toleranz (OFFLINE) | Ereignis, Start, Ende, Toleranz, groupby |
-| M13 | Kosten eines Videos schätzen (OFFLINE) | Frames, Tokens pro Frame, Audio |
-| M14 | Robuste Aufrufe: Retry und Backoff | 429, RateLimitError, time.sleep, Logging |
-| M15 | Bild-Embeddings: Duplikate, Ausreisser | CLIP, clip-ViT-B-32, cos_sim, 0.95 |
-| M16 | Prompt aus Bausteinen (Bildgenerierung) | Subjekt, Setting, Licht, Komposition, ein Baustein |
-| M17 | Generierte Bilder bewerten | Rating, ja/nein, matches, reason |
-| M18 | Szene planen und Figur prüfen (Video) | Storyboard, Character Sheet, match/differs/not visible |
-""")
-
-md("## Setup (wie in der Übung; nur mit `helper.py` und Key lauffähig)")
-code("""
-import sys
-import time
-from typing import Literal
-
-import pandas as pd
-from pydantic import BaseModel
-from sklearn.metrics import accuracy_score
-
-# sys.path.append("..")
-# from helper import DATA, MODEL, ask, describe, transcribe, extract_frames, video_info, \\
-#     image_to_input, create_pictures, show_images
-""")
+UEBERSICHT = [
+    ('M01', 'Ein Bild an das VLM schicken', 'input_text, image_to_input, responses.create, content'),
+    ('M02', 'Kosten eines Aufrufs (OFFLINE)', 'usage, input_tokens, output_tokens, pro Million'),
+    ('M03', 'Bild-Tokens aus Patches (OFFLINE)', 'Patches, 32 px, 16 px, ViT, detail low'),
+    ('M04', 'Festes Antwortformat (Pydantic)', 'BaseModel, Literal, list[str], None, null, unreadable'),
+    ('M05', 'Viele Bilder → Tabelle', 'Schleife, row["file"], DataFrame, JSONL'),
+    ('M06', 'Bewerten gegen Handlabels', 'merge, suffixes, _pred, _ref, accuracy_score'),
+    ('M07', 'CER für Text (OFFLINE)', 'jiwer, Character Error Rate, Levenshtein, fillna'),
+    ('M08', 'F1 für Listen (OFFLINE)', 'Precision, Recall, Objekte, Set'),
+    ('M09', 'Video: Frames und Beschreibung', 'video_info, extract_frames, fps, t'),
+    ('M10', 'Video: Transkript und Zusammenführen', 'Whisper, Segmente, between, inclusive="left"'),
+    ('M11', 'Änderungen erkennen (OFFLINE)', 'shift, Wechsel, changed'),
+    ('M12', 'Frames → Ereignisse, Toleranz (OFFLINE)', 'Ereignis, Start, Ende, Toleranz, groupby'),
+    ('M13', 'Kosten eines Videos schätzen (OFFLINE)', 'Frames, Tokens pro Frame, Audio'),
+    ('M14', 'Robuste Aufrufe: Retry und Backoff', '429, RateLimitError, time.sleep, Logging'),
+    ('M15', 'Bild-Embeddings: Duplikate, Ausreisser', 'CLIP, clip-ViT-B-32, cos_sim, 0.95'),
+    ('M16', 'Prompt aus Bausteinen (Bildgenerierung)', 'Subjekt, Setting, Licht, Komposition, ein Baustein'),
+    ('M17', 'Generierte Bilder bewerten', 'Rating, ja/nein, matches, reason'),
+    ('M18', 'Szene planen und Figur prüfen (Video)', 'Storyboard, Character Sheet, match/differs/not visible'),
+]
 
 md("""
 ---
@@ -97,7 +72,7 @@ md("""
 Jede Antwort meldet ihre Tokens in `response.usage`. Bezahlt wird **pro 1 Million Tokens**, getrennt für Input
 (Frage **und Bild**) und Output (Antwort, teurer).
 """)
-code("""
+lauf("""
 price_in, price_out = 0.10, 0.50          # USD pro 1 Mio. Tokens (gpt-6-luna)
 tokens_in, tokens_out = 1_300, 60          # sonst: response.usage.input_tokens / .output_tokens
 
@@ -112,7 +87,7 @@ md("""
 W10: Patches à **32 × 32 px**, × 1.2 (gpt-6-astra); `detail="low"` ≈ 308 Tokens.
 W13 (ViT): Bild **224 × 224**, Patches **16 × 16** → 14 × 14 = **196 Tokens**, jeder Patch 16·16·3 = 768 Zahlen.
 """)
-code("""
+lauf("""
 import math
 
 def patches(breite, hoehe, patch=32):
@@ -187,7 +162,7 @@ md("""
 `merge` über `file`; gleiche Spaltennamen bekommen `_pred` (Modell) und `_ref` (Handlabel).
 **Pro Feld** bewerten – der Durchschnitt versteckt das schwache Feld.
 """)
-code("""
+lauf("""
 extracted = pd.DataFrame({
     "file": ["parking.jpg", "sheep.jpg", "street.jpg"],
     "scene": ["parking lot", "alpine pasture", "city street"],
@@ -214,7 +189,7 @@ md("""
 fehlender Modelltext zählt als `""`. In der Übung: `jiwer.cer(referenzen, modelltexte)` – **Referenz zuerst**.
 Hier ohne `jiwer` nachgerechnet (Levenshtein-Distanz).
 """)
-code("""
+lauf("""
 def levenshtein(a, b):
     zeile = list(range(len(b) + 1))
     for i, ca in enumerate(a, 1):
@@ -224,6 +199,8 @@ def levenshtein(a, b):
         zeile = neu
     return zeile[-1]
 
+scores = pd.DataFrame({"text_in_image_ref": ["P Visitors", None, "Bäckerei Müller"],
+                       "text_in_image_pred": ["P Visitors", None, "Bäckerei Muller"]})
 with_text = scores[scores["text_in_image_ref"].notna()]
 refs = list(with_text["text_in_image_ref"])
 preds = list(with_text["text_in_image_pred"].fillna(""))
@@ -244,7 +221,7 @@ md("""
 Für Felder wie `objects`: **Precision** = richtige ÷ genannte, **Recall** = richtige ÷ tatsächliche,
 **F1** = harmonisches Mittel.
 """)
-code("""
+lauf("""
 def f1_liste(pred, ref):
     pred, ref = set(pred), set(ref)
     richtig = len(pred & ref)
@@ -273,6 +250,26 @@ rows = []
 for t in range(len(paths)):
     rows.append({"t": t, "description": describe(PROMPT, paths[t])})
 frames = pd.DataFrame(rows)
+
+
+# Variante der Übung (sky_change): feste Felder pro Frame statt freier Text
+class FrameRecord(BaseModel):
+    sky: Literal["pale", "light pink", "deep pink"]
+    oars_in_water: bool
+
+
+rows = []
+for t in range(len(paths)):
+    row = ask(PROMPT, FrameRecord, [paths[t]])
+    row["t"] = t
+    rows.append(row)
+frames = pd.DataFrame(rows)
+
+# So holt die Übung die Frames aus dem Video (OpenCV)
+cap = cv2.VideoCapture("clip.mp4")
+for t in range(8):
+    cap.set(cv2.CAP_PROP_POS_MSEC, t * 1000)     # zur Sekunde t springen (Millisekunden!)
+    ok, frame = cap.read()
 """)
 
 md("""
@@ -283,7 +280,7 @@ md("""
 **`start ≤ t < end`** → `between(..., inclusive="left")`. Mit dem Standard (`"both"`) gehörte ein Frame an der
 Grenze zu zwei Segmenten.
 """)
-code("""
+lauf("""
 frames = pd.DataFrame({"t": range(8)})
 speech = pd.DataFrame({
     "start": [0.2, 1.9, 5.0],
@@ -308,7 +305,7 @@ md("""
 
 Jeden Wert mit dem **vorherigen** vergleichen: `.shift()` schiebt die Spalte um eine Zeile nach unten.
 """)
-code("""
+lauf("""
 frames = pd.DataFrame({"t": range(6),
                        "sky": ["pale", "pale", "light pink", "light pink", "deep pink", "deep pink"]})
 changed = frames["sky"] != frames["sky"].shift()
@@ -323,7 +320,7 @@ md("""
 Frame-Labels (0/1 pro Sekunde) zu **Ereignissen** `[start, end)` zusammenfassen; Treffer, wenn Start **und** Ende
 innerhalb der **Toleranz** (±1 s) der Referenz liegen. **Ereignisse bewerten, nicht Frames.**
 """)
-code("""
+lauf("""
 frames = pd.DataFrame({"t": range(8), "faces_camera": [0, 0, 1, 1, 1, 0, 0, 0]})
 
 block = (frames["faces_camera"] != frames["faces_camera"].shift()).cumsum()
@@ -346,7 +343,7 @@ md("""
 Folie W13: 8 Frames × 1'500 Tokens × 0.10 USD/Mio. ≈ 0.001 USD Bild-Input, plus Antworten und Audio.
 Hebel: **Anzahl Frames**, **Bildgrösse/detail**, **Antwortlänge**.
 """)
-code("""
+lauf("""
 frames_n, tokens_pro_frame, tokens_antwort = 8, 1_500, 200
 price_in, price_out = 0.10, 0.50
 audio_minuten, price_audio = 8 / 60, 0.006
@@ -375,7 +372,8 @@ for attempt in range(5):
     except (RateLimitError, APITimeoutError):
         time.sleep(2 ** attempt)          # 1, 2, 4, 8, 16 s
 else:
-    print("aufgegeben – im Log vermerken")
+    r = None                              # nach 5 Versuchen: Fehlschlag sichtbar machen
+log.append(dict(prompt=p, model=m, raw=r))
 """)
 
 md("""
@@ -413,7 +411,7 @@ md("""
 **Nur ein Baustein ändert sich** zwischen A und B → man weiss, was den Unterschied verursacht.
 Beschreiben, was sichtbar sein soll (keine Verneinungen).
 """)
-code("""
+lauf("""
 subject = "a small red wooden rowboat with two oars"
 setting = "on a mountain lake"
 light = "at dawn, soft light"
@@ -443,6 +441,19 @@ class Rating(BaseModel):
 PROMPT = "Does the image show stormy water, with high waves or a dark storm sky? Give a short reason."
 for path in paths:
     print(path.name, ask(PROMPT, Rating, [path]))
+""")
+md("""
+**Task der Übung (OFFLINE):** zwei Bilder pro Version, eigenes Urteil (`me`) neben dem API-Urteil (`api`), Anteil je
+Version. Mit zwei Bildern ist der Anteil nur 0, 0.5 oder 1 → **schwache Evidenz**, nur eine Tendenz.
+""")
+lauf("""
+ratings = pd.DataFrame({
+    "version": ["A", "A", "B", "B"],
+    "me":  [False, False, True, True],      # eigenes Urteil = Referenz
+    "api": [False, True, True, True],       # Urteil des Modells
+})
+print(ratings.groupby("version")[["me", "api"]].mean())
+print("Übereinstimmung Mensch/Modell:", (ratings["me"] == ratings["api"]).mean())
 """)
 
 md("""
@@ -485,9 +496,3 @@ for path in extract_frames(DATA / "videos" / "ueli_scene3_talk.mp4"):
 ratings = pd.DataFrame(rows)
 print((ratings["beanie"] == "match").sum(), "of", len(ratings), "frames match")
 """)
-
-nb = nbf.v4.new_notebook()
-nb.cells = Z
-nb.metadata["kernelspec"] = {"name": "python3", "display_name": "Python 3", "language": "python"}
-nbf.write(nb, ZIEL)
-print("geschrieben:", ZIEL.name, len(Z), "Zellen")

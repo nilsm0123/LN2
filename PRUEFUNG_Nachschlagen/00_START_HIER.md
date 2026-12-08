@@ -11,16 +11,16 @@ aufgerufen; die Modellausgaben liegen als Dateien vor.
 |---|---|---|
 | **Teil A** Konzeptfrage («Hat er recht? Begründen Sie.») | `AP01_1_Theorie.md` | `AP02_1_Theorie.md` |
 | **Teil B** Fehler finden und korrigieren | `AP01_2_Fehler_TypB.md` | `AP02_2_Fehler_TypB.md` |
-| **Teil C** Code ergänzen | `AP01_3_Code_Rezepte.ipynb` (R01–R28, lauffähig) | `AP02_3_Code_Sammlung.ipynb` (K01–K41) |
-| W13-Code (nur zum Verstehen) | `AP01_3b_Code_W13.ipynb` (M01–M18) | – |
+| **Teil C** Code ergänzen | `AP01_3_Code_Rezepte.ipynb` (R01–R40) | `AP02_4_Code_Rezepte.ipynb` (W01–W17, V01–V25) |
+| Code **lesen** (API-Aufrufe, W13) | gleiches Notebook, Teil 2 (M01–M18) | `AP02_3_Code_Sammlung.ipynb` (K01–K41) |
 
-Zusätzlich lauffähig ohne Keys (AP02): `../03_W11_LLM_RAG/W11_Rezepte.ipynb`, `../04_W12_RAG_Eval/W12_Rezepte.ipynb`.
+Die beiden Rezept-Notebooks laufen ohne API-Key und ohne Internet.
 
 ## Vorgehen pro Aufgabe (60 Minuten pro AP)
 
 1. **Aufgabe lesen**, ein Schlüsselwort markieren (z.B. «Kosten», «Konsistenz», «Normierung», «hit@k»).
 2. **Suchen:** `Ctrl+Shift+F` (Suche über alle Dateien in VS Code) mit dem Schlüsselwort, oder `Ctrl+F` in der
-   offenen Datei. In den Theorie-Dateien hilft das **Stichwortverzeichnis** am Ende.
+   offenen Datei. AP01-Theorie: **Stichwortverzeichnis** am Ende; AP02-Theorie: **Glossar A–Z**.
 3. **Teil A:** beurteilen → **Fachbegriff** → mit den **Zahlen der Aufgabe** begründen. 1–2 Sätze pro Teilfrage.
 4. **Teil B:** Ausgabe lesen → Tabelle «Symptom → Fehler» → Antwortmuster «Fehler / Korrektur / Folge (still oder Absturz)».
 5. **Teil C:** Rezept kopieren, **Variablennamen anpassen**, ausführen, Ergebnis auf Plausibilität prüfen.
@@ -31,8 +31,9 @@ Zusätzlich lauffähig ohne Keys (AP02): `../03_W11_LLM_RAG/W11_Rezepte.ipynb`, 
 1. Repository lokal holen: in VS Code `Ctrl+Shift+P` → **Git: Clone** → `https://github.com/nilsm0123/LN2` →
    z.B. in `Dokumente`. (Oder auf GitHub **Code → Download ZIP** und entpacken.)
 2. In VS Code **File → Open Folder** → `LN2/PRUEFUNG_Nachschlagen`.
-3. Extensions **Python** und **Jupyter** installiert? Ein `.ipynb` öffnen, Kernel wählen, das Setup der
-   `AP01_3_Code_Rezepte.ipynb` einmal ausführen (braucht `pandas`, `scikit-learn`).
+3. Extensions **Python** und **Jupyter** installiert? Ein `.ipynb` öffnen, Kernel wählen. Im Terminal einmal:
+   `pip install pandas scikit-learn faiss-cpu networkx langchain-text-splitters pypdf ipykernel`
+   Danach in `AP01_3_Code_Rezepte.ipynb` und `AP02_4_Code_Rezepte.ipynb` je **Run All**: kein Fehler = bereit.
 4. Markdown schöner lesen: Rechtsklick auf eine `.md` → **Open Preview** (`Ctrl+Shift+V`). Suchen geht aber nur in
    der normalen Ansicht zuverlässig.
 5. Testlauf: Suche nach `nunique`, `normalize`, `predecessors`, `Cohen` – kommt jeweils ein Treffer?

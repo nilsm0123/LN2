@@ -3,8 +3,8 @@
 **AP01 = W10 «Working with LLMs» + W13 «Multimodal AI».** Code in der Prüfung nur aus **W10**; W13-Fehler unten sind
 **Denkfehler**, die in Teil A oder als Code-Lesen vorkommen können.
 
-**Im gleichen Ordner:** Theorie `AP01_1_Theorie.md` · W10-Code `AP01_3_Code_Rezepte.ipynb` (R01–R28, lauffähig) ·
-W13-Code `AP01_3b_Code_W13.ipynb` (nur lesen). (Rxx) = passendes Rezept.
+**Im gleichen Ordner:** Theorie `AP01_1_Theorie.md` · Code `AP01_3_Code_Rezepte.ipynb` (W10: R01–R40,
+W13: M01–M18). (Rxx) = passendes Rezept.
 
 > **Suchen:** Ctrl+F mit dem, was du im Code oder in der Ausgabe siehst (`1_000`, `nunique`, `enum`, `required`,
 > `accuracy_score`, `in`, `null`, `Ignore`).
@@ -38,7 +38,7 @@ Prompt oder im Schema (der Code läuft, aber der Prompt/das Schema ist fachlich 
 | Konsistenz-Ergebnis hat **so viele Werte wie Durchläufe** statt wie Reviews | `nunique()` ohne `axis=1` (R16) |
 | **Alle** Reviews «konsistent» oder alle «inkonsistent» | `> 1` vs. `>= 1` bzw. `== 1` vertauscht (R16) |
 | **Alle** Zitate `False` | `text in evidence` statt `evidence in text` (R19) |
-| Zitat `False`, obwohl es klar im Text steht | Gross-/Kleinschreibung oder Leerzeichen; `.strip()` / `.lower()` auf **beiden** Seiten (R19) |
+| Zitat `False`, obwohl es klar im Text steht | Zitat weicht ab (Gross-/Kleinschreibung, fehlendes Wort). Verlangt die Aufgabe **«wörtlich»**, ist `False` **richtig**: kein `.lower()` (R19) |
 | Modell antwortet `Positive`, `mixed.` oder ganze Sätze | kein Schema / kein `enum`; Freitext nicht bereinigt (R21, R25) |
 | Modell antwortet ein Label, das es nicht geben darf (z.B. `neutral`) | `enum` fehlt oder enthält falsches Label (R21) |
 | Feld fehlt in manchen Antworten | Feld nicht in `required` (R21) |
@@ -92,7 +92,7 @@ Prompt oder im Schema (der Code läuft, aber der Prompt/das Schema ist fachlich 
 | | Fehlerhafter Code | Korrektur | Folge |
 |---|---|---|---|
 | ★ | `row.text in row.evidence` | `row.evidence in row.text` | **still**: fast alles `False` |
-| | Vergleich ohne `.lower()`/`.strip()` | beide Seiten gleich behandeln | **still**: echte Zitate `False` |
+| ★ | `.lower()` auf beiden Seiten, obwohl **«wörtlich»** verlangt ist | `row["evidence"] in row["text"]` ohne Bereinigung | **still**: Anteil gefundener Zitate zu hoch |
 | | `evidence` `None`/`NaN` → `TypeError` | vorher `if pd.isna(...)` / `fillna("")` | Absturz |
 | | Fazit «Zitat gefunden = Label richtig» | belegt nur den **Wortlaut** | **fachlich** falsch |
 
@@ -125,7 +125,7 @@ Prompt oder im Schema (der Code läuft, aber der Prompt/das Schema ist fachlich 
 
 | | Fehlerhafter Code | Korrektur | Folge |
 |---|---|---|---|
-| ★ | Beispiele aus `test`-Reviews | `df[~df["review_id"].isin(test_ids)]` bzw. Development Set | **still**: **Data Leakage**, zu optimistisch |
+| ★ | Beispiele aus `test`-Reviews | nur Reviews, die **weder** im Development **noch** im Test Set sind | **still**: **Data Leakage**, zu optimistisch |
 | | nur positive Beispiele | vielfältig, inkl. **Ironie** und **mixed** | **still**: Bias |
 
 ### 8 · Prompt Injection (R24)
@@ -135,6 +135,19 @@ Prompt oder im Schema (der Code läuft, aber der Prompt/das Schema ist fachlich 
 | | `str.contains("ignore")` (case-sensitive) | `str.contains("ignore", case=False)` | **still**: Treffer fehlen |
 | | Regex-Sonderzeichen in Suchtext | `regex=False` | Fehler/falsche Treffer |
 | | Fazit «mit `enum` ist Injection gelöst» | `enum` **begrenzt** nur, verhindert kein falsches Label | **fachlich** falsch |
+
+### 8b · Training, Stichprobe, Auswertung (R29–R36)
+
+| | Fehlerhafter Code | Korrektur | Folge |
+|---|---|---|---|
+| | Target = Input (`y = data[i : i + C]`) | `y = data[i + 1 : i + C + 1]` | **still**: Modell lernt nur kopieren |
+| | Causal Mask fehlt | `triu(..., diagonal=1)` | **still**: Modell sieht die Lösung |
+| | letzte Gewichte verwendet | Gewichte mit **tiefstem Validation Loss** | **still**: Overfitting |
+| | `sample(n=5)` ohne `random_state` | `random_state=42` | nicht reproduzierbar |
+| | `groupby("kette")["sterne"].mean()` als Schnitt je Review | gewichten: Σ(Sterne × n) / Σ n | **still**: kleine Filialen zählen zu viel |
+| | `crosstab` ohne `normalize` bei ungleich grossen Gruppen | `normalize="columns"` | **still**: Anzahl statt Anteil |
+| | `if "positive" in antwort` | bereinigen, dann **exakt** vergleichen | **still**: «not positive» zählt als positive |
+| | Reasoning-Tokens zu Output-Tokens addiert | schon enthalten | **still**: Kosten zu hoch |
 
 ### 9 · API-Aufruf (R28, nur lesen; im Prüfungsnotebook keine Aufrufe)
 
