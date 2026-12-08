@@ -21,6 +21,7 @@ Im Notebook wird **kein Modell und keine API** aufgerufen. Generative KI ist ver
 | Ordner / Datei | Inhalt |
 |---|---|
 | `PRUEFUNG_Nachschlagen/` | **Spick-Set** (siehe unten) |
+| `PRUEFUNG_ohne_Musterloesungen/` | **Übungsversion** des Spick-Sets ohne Musterlösungen der Probeprüfungen – bis 13.12. beim Lösen der Probeprüfungen verwenden |
 | `02_W10_LLM_Prompting/Uebungspruefung_HR/` | AP01: zusätzliche Übungsprüfung mit HR-Daten, 40 Punkte, mit Musterlösung |
 | `03_W11_LLM_RAG/Original_ZHAW/` | AP02: ZHAW-Übungen `LLM-Intro`, `RAG-with-vector` mit Lösungen zu allen TODOs |
 | `03_W11_LLM_RAG/Uebungen_offline/`, `W11_Rezepte.ipynb` | AP02: Übungen ohne Modellaufruf, 17 lauffähige Rezepte |

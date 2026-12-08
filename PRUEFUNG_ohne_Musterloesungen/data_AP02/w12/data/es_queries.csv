@@ -1,0 +1,13 @@
+query_id,typ,query
+T1,test,How did Iron Tide recover after bad starts?
+D1,direct,How did Neon Assembly use communication protocols?
+P1,paraphrase,How did one squad stop players from talking over each other in tense rounds?
+G1,german,Wie hat Midnight Orbit die Kommunikation nach dem Trainerwechsel stabilisiert?
+O1,out_of_scope,How much prize money did Phantom Signal win in 2026?
+S1,positiv,How did Vector Praetorians simplify their playbook?
+S2,positiv,How did Phantom Signal reset after early losses?
+S3,positiv,How did Midnight Orbit integrate their new initiator Finch?
+S4,positiv,What did the Iron Tide coaching staff review after failed retakes?
+N1,negativ,How can I optimize my home Wi-Fi router placement?
+N2,negativ,What is a good recipe for Swiss cheese fondue?
+N3,negativ,Which train goes from Zurich to Bern in the morning?

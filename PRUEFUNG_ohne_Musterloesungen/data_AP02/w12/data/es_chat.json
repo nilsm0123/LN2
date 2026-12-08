@@ -1,0 +1,17 @@
+{
+ "regeln": [
+  {
+   "wenn": "hello",
+   "antwort": "Hello! Nice to meet you."
+  },
+  {
+   "wenn": "utility",
+   "antwort": "The team agreed on a trust contract: if Finch called a specific utility window, all players committed instantly unless a hard veto condition appeared. Staff reviewed these calls after each block and praised clear, early calls even when the outcome was bad, so that Finch would keep calling instead of waiting for confirmation. Over several weeks his calls became faster, and the team trusted the windows he opened. [esports_overview_05_midnight_orbit_valorant.pdf_chunk_4]"
+  },
+  {
+   "wenn": "Finch",
+   "antwort": "Midnight Orbit integrated Finch by creating a trust contract: when he called utility windows, the team committed instantly unless a hard veto appeared [esports_overview_05_midnight_orbit_valorant.pdf_chunk_4]."
+  }
+ ],
+ "sonst": "I don't know based on the provided context."
+}
