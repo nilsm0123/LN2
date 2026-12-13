@@ -4,7 +4,7 @@ Material für den **Leistungsnachweis 2** im Modul Data Science (MSc Wirtschafts
 
 **Prüfung: Montag, 14.12.2026, 08:00–11:45**, Live-Programmierprüfung, 50 % der Modulnote.
 **Zwei Arbeitspakete** im Format des LN1: Teil A Konzeptfragen, Teil B Fehleranalyse, Teil C Code ergänzen.
-Im Notebook wird **kein Modell und keine API** aufgerufen. Generative KI ist verboten, eigene Unterlagen sind erlaubt.
+An der Prüfung gibt es **API-Keys**: Im AP02 wird wie in den Übungen live mit LLMs und RAG gearbeitet. Generative KI als Hilfe ist verboten, eigene Unterlagen sind erlaubt.
 
 > **Für die Prüfung:** Ordner [`PRUEFUNG_Nachschlagen/`](PRUEFUNG_Nachschlagen/) – pro AP ein md (Theorie)
 > und ein Notebook (Code).
@@ -38,6 +38,7 @@ Im Notebook wird **kein Modell und keine API** aufgerufen. Generative KI ist ver
 | `AP01_Theorie.md`, `AP02_Theorie.md` | Theorie und gelöste Textfragen (Teil A) |
 | `AP01_Code.ipynb`, `AP02_Code.ipynb` | Code-Aufgaben mit Lösung, Fehlerkatalog, Code-Rezepte (Teile B und C) |
 | `data_AP01/`, `data_AP02/` | Daten für die Notebooks (nicht öffnen, nicht löschen) |
+| `Troubleshooting_Setup.ipynb` | Setup- und Laufzeitfehler beider APs: Diagnose-Zellen, `.env`/Keys, Installation, Fehlerkatalog nach Fehlermeldung, Notfallplan (erzeugt mit `python tools/build_troubleshooting.py`) |
 
 Jeder Inhalt steht nur an einem Ort. Beide werden aus `tools/spick_teile/` und den Musterlösungen **erzeugt**:
 Änderungen dort machen, dann `python tools/build_spickset.py`.
