@@ -8,7 +8,8 @@
 | **TEIL 2** | Theorie mit Musterantworten |
 | **TEIL 3** | Textfragen aus den ZHAW-Übungen mit Antworten |
 
-**Suchen:** Ctrl+F, der erste Treffer ist meist der beste. **Antworten:** beurteilen → **Fachbegriff** → mit den Zahlen
+**Suchen:** Ctrl+F, der erste Treffer ist meist der beste. Begriff unbekannt? Ctrl+F «Glossar A–Z» → Begriff → Frage.
+**Antworten:** beurteilen → **Fachbegriff** → mit den Zahlen
 der Aufgabe begründen. Nie wörtlich übernehmen, sondern an die Aufgabe anpassen.
 
 **Erlaubt:** eigene Unterlagen. **Verboten:** generative KI (auch Copilot).
@@ -300,7 +301,12 @@ Fehlende Fachbegriffe kosten Punkte. Die fett gedruckten Begriffe unten sollten 
   eine **Wahrscheinlichkeit** (Softmax) → **Schwellen** möglich. Einsatz: **Routing**, **Guardrails**, Ja/Nein,
   **Entailment** (stützt der Text die Aussage?). Dazu **schnell** (kein Token-für-Token) und **Zero-Shot**: neue Labels
   ohne Nachtraining.
-- **Benchmarks** sagen nicht, ob ein Modell **unsere** Quellen kennt oder Unwissen zugibt → an der eigenen Aufgabe testen.
+- **Prompt Engineering** ist zurzeit der bequemste Weg, ein LLM zu nutzen: viele Aufgaben ohne Training, **Grounding**
+  durch mitgegebene Quellen (`<source>…</source>`), auch per **API** im Code. Bausteine wie bei W10: Rolle, Aufgabe,
+  Grenzen («nur aus der Quelle», «keine Empfehlung», max. 3 Sätze), Quelle in Delimitern.
+- **Benchmarks / Leaderboards** (z.B. Artificial Analysis, LMArena/Chatbot Arena, Coding-Ranglisten) sagen nicht, ob ein
+  Modell **unsere** Quellen kennt oder Unwissen zugibt → ein hoher Rang heisst nicht die beste Antwort für **unsere**
+  Frage; an der eigenen Aufgabe testen.
 - Offenheit: **API-only** (nur Zugriff, Anbieter kontrolliert Versionen) · **Open-Weight** (Gewichte herunterladbar,
   Trainingsdaten/Code evtl. geschlossen, **Lizenz** gilt) · **Fully Open** (Gewichte + Code + Trainingsdaten-Infos,
   z.B. **Apertus**). **Zugangsweg und Offenheit** sind zwei Dimensionen. **Offen ≠ unabhängig** (Hardware, Rechenleistung,
@@ -335,7 +341,10 @@ Fehlende Fachbegriffe kosten Punkte. Die fett gedruckten Begriffe unten sollten 
 - **Offline:** einlesen, **Chunking**, **einbetten und indexieren**, Updates und **Zugriffsrechte**. **Online:** Frage
   interpretieren, **abrufen**, **Grounding-Prompt**, **generieren**, **Belege** liefern, **verweigern** bei dünner Evidenz.
 - Fünf Schritte: **Chunking → Embedding/Index → Retrieval → Grounding-Prompt → Antwort mit Quellen**.
-- Werkzeuge (LangChain, LlamaIndex, FAISS, Chroma …) ändern sich schnell; **Design-Entscheide** zählen mehr: Quellenqualität,
+- Werkzeuge in drei Gruppen: **Orchestrierungs-Frameworks** (LangChain, LlamaIndex, Pydantic AI, Haystack),
+  **Retrieval-Infrastruktur / Vektordatenbanken** (FAISS, Chroma, Weaviate), **Modell-/API-Anbieter** (Google, Anthropic,
+  OpenAI, offene Modelle über Hugging Face). Sie ändern sich schnell, Frameworks verstecken **Defaults**;
+  **Design-Entscheide** zählen mehr: Quellenqualität,
   Chunking, Repräsentation/Index, Retrieval-Logik, Grounding-Prompt, **Provenance**, Evaluation/Monitoring.
   Echte Risiken: **stille Fehler**, versteckte **Defaults**.
 - **Managed Service vs. eigene Pipeline:** schnell, aber intransparent und **Anbieterabhängigkeit** vs. mehr Aufwand, mehr
@@ -367,6 +376,10 @@ Fehlende Fachbegriffe kosten Punkte. Die fett gedruckten Begriffe unten sollten 
 
 ## 4 · Tokens und Embeddings (W12 Teil 1)
 
+- **Semantik:** Wörter ≠ Bedeutung. Dasselbe Wort hat je nach **Kontext** verschiedene Bedeutungen («Time flies like an
+  arrow; fruit flies like a banana», «bank»), und verschiedene Wörter können dasselbe meinen («Heiratsstrafe» vs.
+  «ungleiche Besteuerung von Ehepaaren»). Darum scheitert **Stichwortsuche**, und man braucht eine **numerische
+  Darstellung der Bedeutung** (Embeddings).
 - **Tokenization:** Text in **Tokens** (Wörter/Wortstücke) zerlegen. **Modelle sehen Tokens, nicht Wörter.** Jedes Modell
   hat seinen eigenen **Tokenizer**.
 - **WordPiece** (all-MiniLM-L6-v2, englisch): `##` = Fortsetzungsstück. **SentencePiece** (multilingual MiniLM): `▁` =
@@ -461,7 +474,7 @@ Fehlende Fachbegriffe kosten Punkte. Die fett gedruckten Begriffe unten sollten 
 | API-only | Modell nur über einen Dienst nutzbar, Gewichte nicht verfügbar. |
 | Augmented | Prompt wird mit den abgerufenen Passagen angereichert. |
 | autoregressiv | Text entsteht Token für Token, jedes neue Token hängt an den bisherigen. |
-| Benchmark | standardisierter Test; sagt wenig über die eigene Aufgabe und Quellen. |
+| Benchmark / Leaderboard | standardisierter Test bzw. Rangliste (z.B. LMArena); sagt wenig über die eigene Aufgabe und Quellen. |
 | Bi-Encoder | Embedding-Modell, das Frage und Text getrennt einbettet (schnell). |
 | Chunk | Textabschnitt eines Dokuments mit Quelle (Metadaten). |
 | chunk_overlap | Überlappung zwischen Chunks (10–20 %), damit kein Satz zerschnitten wird. |
@@ -492,9 +505,11 @@ Fehlende Fachbegriffe kosten Punkte. Die fett gedruckten Begriffe unten sollten 
 | max_seq_length | Token-Limit eines Embedding-Modells. |
 | Metadaten | Zusatzangaben zum Chunk (Quelle, Datum, Thema), für Filter und Zitate. |
 | Next-Token-Prediction | Vorhersage des wahrscheinlichsten nächsten Tokens. |
+| Orchestrierungs-Framework | Bibliothek für RAG-/Agenten-Abläufe (LangChain, LlamaIndex, Haystack); versteckt oft Defaults. |
 | One-Hot-Encoding | ein Vektor mit einer einzigen 1 pro Wort; kennt keine Ähnlichkeit. |
 | Open-Weight | Gewichte herunterladbar, Code/Daten evtl. geschlossen. |
 | Precision | relevante gefundene ÷ alle gefundenen. |
+| Prompt Engineering | Aufgabe, Kontext und Grenzen so formulieren, dass das LLM das Gewünschte liefert; ohne Training. |
 | Provenance / Traceability | Herkunft einer Antwort nachweisen bzw. nachprüfen können. |
 | Query Expansion | Suchanfrage um Begriffe oder einen Antwortentwurf ergänzen. |
 | Query Rewrite | LLM formuliert die Frage als bessere Suchanfrage um. |
@@ -505,6 +520,7 @@ Fehlende Fachbegriffe kosten Punkte. Die fett gedruckten Begriffe unten sollten 
 | Retrieval | passende Chunks zu einer Frage abrufen. |
 | Routing | Anfrage der richtigen Stelle/Kategorie zuweisen. |
 | SentencePiece / WordPiece | zwei Tokenizer-Verfahren (▁ = Wortanfang / ## = Fortsetzung). |
+| Semantik | Bedeutung von Wörtern/Sätzen; hängt vom Kontext ab, nicht vom Wortlaut. |
 | Similarity ≠ Relevanz | ähnlich heisst nicht, dass der Text die Frage beantwortet. |
 | stiller Fehler | Code läuft ohne Fehlermeldung, Ergebnis ist falsch. |
 | Subquestions | komplexe Frage in Teilfragen zerlegen (Query Planning). |
@@ -512,7 +528,7 @@ Fehlende Fachbegriffe kosten Punkte. Die fett gedruckten Begriffe unten sollten 
 | Token, Tokenizer | Text-Einheit, die ein Modell verarbeitet / Werkzeug, das Text in Tokens zerlegt. |
 | top-k | die k ähnlichsten Treffer. |
 | Truncation | Abschneiden von Text über dem Token-Limit. |
-| Vektorindex / Vector Store | Speicher für Vektoren mit Ähnlichkeitssuche. |
+| Vektorindex / Vector Store | Speicher für Vektoren mit Ähnlichkeitssuche (FAISS, Chroma, Weaviate); sucht nach Ähnlichkeit statt exakter Übereinstimmung wie eine klassische Datenbank. |
 | Verdicts | Supported, Contradicted, Unsupported, Unknowable. |
 | Verweigerungsquote | Anteil Antworten mit dem wörtlichen Verweigerungssatz. |
 | zustandslos (stateless) | API merkt sich nichts; Verlauf muss mitgeschickt werden. |

@@ -8,7 +8,8 @@
 | **TEIL 2** | Theorie mit Musterantworten, danach Denkfehler aus W13 |
 | **TEIL 3** | Textfragen aus den ZHAW-Übungen mit Antworten |
 
-**Suchen:** Ctrl+F, der erste Treffer ist meist der beste. **Antworten:** beurteilen → **Fachbegriff** → mit den Zahlen
+**Suchen:** Ctrl+F, der erste Treffer ist meist der beste. Begriff unbekannt? Ctrl+F «Stichwortverzeichnis» → Begriff → Frage.
+**Antworten:** beurteilen → **Fachbegriff** → mit den Zahlen
 der Aufgabe begründen. Nie wörtlich übernehmen, sondern an die Aufgabe anpassen.
 
 **Erlaubt:** eigene Unterlagen. **Verboten:** generative KI (auch Copilot).
@@ -479,6 +480,11 @@ gpt-6-luna **0.10 USD**, gpt-6-astra **10.00 USD** pro Mio. Input-Tokens = **100
 **B11. Verdoppelt ein doppelt so langer Prompt die Kosten?**
 Nein. Nur der **Prompt-Anteil** verdoppelt sich, die Daten-Tokens bleiben; Faktor **unter 2**. (R04)
 
+**B12. Wie zählt man Tokens selbst?**
+Mit **tiktoken** (Bibliothek von OpenAI): `enc = tiktoken.get_encoding("o200k_base")`, `ids = enc.encode(text)`,
+`len(ids)` = Anzahl Tokens, `enc.decode([i])` zeigt das Stück. Gilt nur für den **Tokenizer dieser Modellfamilie**;
+Llama oder Qwen zählen anders. In der Prüfung ist `n_tokens` meist schon gegeben. (R06)
+
 ## C · Prompting
 
 **C1. LLM Development Loop?**
@@ -723,6 +729,11 @@ Ungewichtet zählt **jede Filiale gleich**; **gewichtet** zählen Filialen mit v
 Damit die grosse Kette nicht **dominiert**; Duplikate gäben einem Text zu viel Gewicht. Die Stichprobe ist dafür **nicht
 repräsentativ**. **Fester Seed** = reproduzierbar. (R31)
 
+**F22. Woher bekommt man Open-Weight-Modelle?**
+**Hugging Face Hub** (Gewichte, **Model Card**, **Lizenz**) und **Ollama Library** (verpackte, oft **komprimierte**
+Versionen für `ollama pull`). Vor dem Einsatz die **Model Card lesen**: Lizenz (Apache 2.0 oder eigene Lizenz mit
+Einschränkungen), Grösse, Sprachen, bekannte Grenzen.
+
 ---
 
 # WOCHE 13 · Multimodal AI: Bilder und Videos extrahieren und erzeugen
@@ -965,7 +976,8 @@ gegen das Sheet prüfen (match / differs / not visible).
 
 **K7. Video bearbeiten?**
 **Verlängern** (letzter Frame → neuer Clip), **verketten** (z.B. ffmpeg `concat`, ohne Neukodierung nur bei passenden
-Streams: Codec, Auflösung, Framerate), **umgestalten** mit Worten.
+Streams: Codec, Auflösung, Framerate, Zeitbasis; sonst neu kodieren), **umgestalten** mit Worten.
+Befehl: `ffmpeg -f concat -i scenes.txt -c copy film.mp4` (`scenes.txt` listet `file 'scene1.mp4'` …; `-c copy` = ohne Neukodierung).
 
 **K8. Grenzen der Videogenerierung?**
 **Physik** (Ruder rudern ohne Ruderer), **Länge** (Sekunden, nicht Minuten), **Konsistenz** (Gesichter, Objekte driften
@@ -990,7 +1002,7 @@ Referenz gemessen; Kosten geschätzt; gekennzeichnet; keine echten Personen ohne
 **K12. Google Flow: Modi und Grenzen?**
 **Text only** (nur Prompt, schnelle Ideen), **Frames** (Startframe, optional Endframe: legt Anfang und Ende fest),
 **Ingredients / Bildelemente** (Referenzbilder: **gleiche Figuren** in jedem Clip). Bilder 0 Credits, Video 10 von 50 pro
-Tag → **5 Videos pro Tag**, je 8 s, 720p (Veo 3.1 Lite). Kein Seed. Darum zuerst planen, dann generieren.
+Tag → **5 Videos pro Tag**, je 8 s, 720p (Videomodell **Veo 3.1 Lite**; Bildmodell **Nano Banana 2.1**, 1–4 Varianten). Kein Seed. Darum zuerst planen, dann generieren.
 
 **K13. Wie deutet man «not visible» und wie vertraut man den Modell-Urteilen?**
 **`not visible` ist kein Fehler** des Videos (Figur abgewandt); nur **`differs`** zeigt eine Veränderung. Einige Frames
@@ -1204,9 +1216,13 @@ Label beweist nichts**. Nach **EU AI Act Art. 50** müssen Anbieter KI-Output ke
 | System vs. User Message | C5 |
 | Tensor, Skalar, Vektor, Matrix | G2, G3 |
 | Token, Tokenizer, Deutsch vs. Englisch | B1–B6 |
+| tiktoken, Tokens zählen, encode | B12 |
 | Transkription, Whisper, Segmente | I5 |
 | Videogenerierung, Flackern, Grenzen | K2, K8 |
 | Vision Transformer (ViT) | G4 |
+| Hugging Face, Model Card, Ollama Library | F22 |
+| ffmpeg, concat, -c copy | K7 |
+| Google Flow, Veo, Nano Banana, Credits | K12 |
 | VLM vs. klassische CV (YOLO, OCR) | G7, H10, P19 |
 
 ## Denkfehler aus W13 (Multimodal) – erkennen und benennen

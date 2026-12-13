@@ -131,7 +131,8 @@ START_MD = """# {ap} · Theorie und Textfragen ({wochen})
 | **TEIL 2** | Theorie mit Musterantworten{w13} |
 | **TEIL 3** | Textfragen aus den ZHAW-Übungen mit Antworten |
 
-**Suchen:** Ctrl+F, der erste Treffer ist meist der beste. **Antworten:** beurteilen → **Fachbegriff** → mit den Zahlen
+**Suchen:** Ctrl+F, der erste Treffer ist meist der beste. Begriff unbekannt? Ctrl+F «{index}» → Begriff → Frage.
+**Antworten:** beurteilen → **Fachbegriff** → mit den Zahlen
 der Aufgabe begründen. Nie wörtlich übernehmen, sondern an die Aufgabe anpassen.
 
 **Erlaubt:** eigene Unterlagen. **Verboten:** generative KI (auch Copilot)."""
@@ -147,13 +148,15 @@ START_NB = """# {ap} · Code und Code-Aufgaben ({wochen})
 | **TEIL 3** | Code: {code} | Teil C |
 | **TEIL 4** | ZHAW-Übungen mit gelöstem Code (nur lesen) | wenn oben nichts passt |
 
+{schnell}
+
 **Suchen:** Ctrl+F; findet er keinen Text, im Suchfeld beim Filter-Symbol «Markdown» aktivieren.
 
 **Ausführen:** zuerst das **Setup des jeweiligen Abschnitts**, denn jeder Abschnitt hat eigene Daten. `KeyError` oder
 `NameError`? Dann ist meist das falsche Setup aktiv. «Run All» läuft ohne API-Key durch.
 
 **Einrichten (einmal, vor der Prüfung):** Ordner `PRUEFUNG_Nachschlagen` in VS Code öffnen, im Terminal:
-`pip install pandas scikit-learn faiss-cpu networkx langchain-text-splitters pypdf ipykernel`"""
+`pip install pandas scikit-learn matplotlib faiss-cpu networkx langchain-text-splitters pypdf ipykernel`"""
 
 
 def schreibe(ap, text, code):
@@ -186,14 +189,53 @@ def teil(nr, titel):
     return [md(f"---\n# TEIL {nr} · {titel}")]
 
 
+SCH1 = '''## Schnellsuche: typische Aufgabe → Nummer (mit Ctrl+F «## R16» usw. springen)
+
+| Aufgabe | Nr. | Aufgabe | Nr. |
+|---|---|---|---|
+| Input-Tokens, Prompt × Aufrufe | R01 | Kosten pro Million, Input/Output | R02, R03 |
+| Prompt länger → Kosten? | R04 | Chat-Verlauf, Tokens je Turn | R05 |
+| Tokens zählen (tiktoken) | R06 | Bild-Tokens, Speicher (GB) | R07, M03 |
+| Temperatur, Top-p, Softmax | R08 | Label aus Sternen/Skala | R09 |
+| Accuracy gegen Gold Label | R11, R12 | Basisrate | R13 |
+| Confusion Matrix, Precision, Recall, F1 | R14, R41 | Cohen's Kappa | R15 |
+| Konsistenz, `nunique(axis=1) > 1` | R16 | Robustheit, schwierige Fälle | R17 |
+| Few-Shot, Test Set, Data Leakage | R18 | Belegzitat `evidence in text` | R19 |
+| JSON → Tabelle, `json.loads` | R20, R41 | JSON Schema (enum, required, null) | R21, R22 |
+| Prompt-Fehler finden | R23 | Prompt Injection finden/testen | R24, R36 |
+| Freitext → Label | R25 | Baseline mit Regex | R26 |
+| Antwortzeit, Median, Modellvergleich | R27 | Anonymisieren | R32 |
+| Gewichteter Mittelwert | R33 | Extraktion auswerten | R35 |
+| Function Calling | R38 | LLM-as-a-Judge prüfen | R40 |
+| sortieren, filtern, gruppieren, merge, Regex, explode, Diagramm | **R41** | W13: Kosten Bild/Video | M02, M13 |
+| W13: CER, F1 für Listen | M07, M08 | W13: Zeit-Merge `inclusive="left"` | M10 |
+| W13: Änderungen `shift()`, Ereignisse | M11, M12 | **Fehler finden (Teil B)** | TEIL 2 «Symptom → Fehler» |'''
+SCH2 = '''## Schnellsuche: typische Aufgabe → Nummer (mit Ctrl+F «## V13» usw. springen)
+
+| Aufgabe | Nr. | Aufgabe | Nr. |
+|---|---|---|---|
+| Dokumente/PDF einlesen | W01, K11 | Chunking, Overlap, chunk_id | W02, K12, K13 |
+| Cosine, Normierung, L1/L2 | W03, V04, V26 | Top-k, `argsort` | W04, V26 |
+| FAISS bauen, speichern, suchen | V05–V07 | Retriever reparieren (-1, k > ntotal) | V07, K20 |
+| Tokenizer, `##`, `▁`, Truncation | V01, V02 | One-Hot vs. Embedding | V03 |
+| Schwelle «weiss nicht» | W07, V09 | Kontext mit Quelle, Grounding-Prompt | W08, W09 |
+| Verweigerungsquote | W10 | Belegzitat, erfundene Zahlen | W11, W12 |
+| Vage Frage, Rewrite, Verlauf | W13, V15, V20 | Modelle mit/ohne Quelle vergleichen | W14 |
+| Decision Model, Schwelle, Refusal | W15, V21 | API-Aufrufe der 4 Anbieter | W16, K01–K10 |
+| Knowledge Graph bauen, Kanten folgen | V10, V11, V27 | Graph-Filter + Vektorsuche | V12 |
+| hit@k, precision@k, recall@k | V13, V14 | Hybrid, HyDE, Reranking | V16–V18 |
+| System-/User-/Assistant-Message | V19, V20 | Modell vs. Mensch, Kappa | V22, V26 |
+| Evidence Log, vier Verdicts | V23 | Welche Verbesserung wofür? | V25 |
+| pandas/NumPy allgemein | **V26** | **Fehler finden (Teil B)** | TEIL 2 «Symptom → Fehler» |'''
+
 # ---------------------------------------------------------------- AP01
 OFFIZIELL = WURZEL / "Probepruefungen/AP1_Large_Language_Models"
 HR = WURZEL / "02_W10_LLM_Prompting/Uebungspruefung_HR"
 daten("Probepruefungen/AP1_Large_Language_Models", "data_AP01/offiziell")
 daten("02_W10_LLM_Prompting/Uebungspruefung_HR", "data_AP01/hr")
 
-info = dict(ap="AP01", wochen="Woche 10 + 13", pruefungen="offizielle Probeprüfung «WohnWerk», HR-Übungsprüfung",
-            code="R01–R40 (W10), M01–M18 (W13, nur zum Verstehen)", w13=", danach Denkfehler aus W13")
+info = dict(ap="AP01", wochen="Woche 10 + 13", schnell=SCH1, index="Stichwortverzeichnis", pruefungen="offizielle Probeprüfung «WohnWerk», HR-Übungsprüfung",
+            code="R01–R41 (W10), M01–M18 (W13, nur zum Verstehen)", w13=", danach Denkfehler aus W13")
 p_text, p_code = sammeln([
     notebook(OFFIZIELL / "AP01_Large_Language_Models_Musterloesung.ipynb", "OFFIZIELLE Musterlösung «WohnWerk»", True,
              pfad("EXAM_DIR", "data_AP01/offiziell", "reviews.csv"), "OFFIZIELL"),
@@ -215,7 +257,7 @@ schreibe("AP01",
          + teil(3, "Textfragen aus den ZHAW-Übungen") + o_text,
          [md(START_NB.format(**info))] + teil(1, "Musterlösungen mit Code AP01") + p_code
          + teil(2, "Fehlerkatalog AP01") + fehler
-         + teil(3, "Code AP01 (R01–R40, M01–M18)") + rezepte("AP01_3_Code_Rezepte.ipynb")
+         + teil(3, "Code AP01 (R01–R41, M01–M18)") + rezepte("AP01_3_Code_Rezepte.ipynb")
          + teil(4, "ZHAW-Übungen mit gelöstem Code (nur lesen)") + o_code)
 
 # ---------------------------------------------------------------- AP02
@@ -223,9 +265,9 @@ P1, P3 = WURZEL / "Probepruefungen/AP02_P1_Esports", WURZEL / "Probepruefungen/A
 daten("Probepruefungen/AP02_P1_Esports", "data_AP02/p1")
 daten("Probepruefungen/AP02_P3_Graph_Eval", "data_AP02/p3")
 
-info = dict(ap="AP02", wochen="Woche 11 + 12", w13="",
+info = dict(ap="AP02", wochen="Woche 11 + 12", w13="", schnell=SCH2, index="Glossar A–Z",
             pruefungen="eigene Probeprüfungen P1 «Esports» und P3 «Graph & Eval» (keine offizielle vorhanden)",
-            code="W01–W17 und V01–V25 (ausführen), K01–K41 (API-Code, nur lesen)")
+            code="W01–W17 und V01–V27 (ausführen), K01–K41 (API-Code, nur lesen)")
 p_text, p_code = sammeln([
     notebook(P1 / "AP02_RAG_Esports_Musterloesung.ipynb", "Probeprüfung P1 «Esports», Musterlösung", True,
              pfad("DATA", "data_AP02/p1/data", "chunks.csv"), "PROBE P1"),
@@ -252,6 +294,6 @@ schreibe("AP02",
          + teil(3, "Textfragen aus den ZHAW-Übungen") + o_text,
          [md(START_NB.format(**info))] + teil(1, "Musterlösungen mit Code AP02") + p_code
          + teil(2, "Fehlerkatalog AP02") + fehler
-         + teil("3a", "Code zum Ausführen (W01–W17, V01–V25)") + rezepte("AP02_4_Code_Rezepte.ipynb")
+         + teil("3a", "Code zum Ausführen (W01–W17, V01–V27)") + rezepte("AP02_4_Code_Rezepte.ipynb")
          + teil("3b", "API-Code zum Lesen und Vergleichen (K01–K41)") + rezepte("AP02_3_Code_Sammlung.ipynb", lauf=False)
          + teil(4, "ZHAW-Übungen mit gelöstem Code (nur lesen)") + o_code)
